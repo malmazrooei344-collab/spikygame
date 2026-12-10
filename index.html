@@ -20,14 +20,46 @@
     #drive-player:fullscreen{width:100%;height:100%;border:0;border-radius:0;margin:0}
     #drive-player:fullscreen iframe{width:100%;height:100%;max-height:none}
     .note{font-size:13px;color:#888;margin-top:6px}
+  
+    :root{color-scheme:dark;--surface:#191b23;--accent:#8c73ff}
+    body{background:#111218;color:#f3f3f7}
+    header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:#171820;padding:16px 24px;border-bottom:1px solid #2b2c36;font-size:24px}
+    header b{color:#a38aff}
+    main{max-width:1400px;padding:24px 24px 30px;margin-left:76px}
+    .navrail{position:fixed;left:0;top:61px;bottom:0;width:76px;border-right:1px solid #252730;background:#14151d;display:flex;flex-direction:column;align-items:center;padding:18px 5px;gap:12px}
+    .navrail button{background:#26233a;color:#eee;border:0;border-radius:9px;padding:12px 8px;cursor:pointer;font-size:12px}
+    .sectionheading{font-size:23px;letter-spacing:-.5px;margin:14px 0 18px}
+    .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,235px));gap:12px;margin-bottom:30px}
+    .game-tile{position:relative;display:block;overflow:hidden;border:0;border-radius:13px;background:#272839;color:white;text-align:left;padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s;aspect-ratio:16/10}
+    .game-tile:hover,.game-tile:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
+    .game-tile svg{width:100%;height:100%;display:block}
+    .tile-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#131426ed);padding:23px 12px 10px;font-size:18px;font-weight:800}
+    .tile-label small{display:block;font-size:11px;font-weight:400;color:#d9d8e9;margin-top:4px}
+    .gamebar{display:flex;align-items:center;gap:12px;margin:0 0 14px}.gamebar h1{margin:0;flex:1}
+    .back{background:#2c2d39;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font:inherit}
+    [hidden]{display:none!important}
+    footer{margin:0 24px 0 100px;padding-bottom:18px}
+    @media(max-width:600px){.navrail{display:none}main{margin-left:0;padding:15px}footer{margin:0 15px}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-label{font-size:15px}}
+
   </style>
 </head>
 <body>
   <header>spiky<b>game</b></header>
+  <aside class="navrail"><button id="nav-home" type="button">⌂<br>Home</button></aside>
   <main>
+    <section id="catalog">
+      <h2 class="sectionheading">Featured games</h2>
+      <div class="arcade-grid">
+        <button type="button" id="open-drive" class="game-tile" aria-label="Play Drive Mad">
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#458be2"/><stop offset="1" stop-color="#a8e1ff"/></linearGradient></defs><rect width="320" height="200" fill="url(#sky)"/><path d="M0 128L85 58 165 122 220 85 320 148V200H0Z" fill="#648caa"/><path d="M0 150L92 137 183 112 320 83V200H0Z" fill="#cfb78f"/><path d="M0 149L92 136 183 111 320 82" fill="none" stroke="#f8e9c8" stroke-width="8"/><g transform="translate(105 68) rotate(-15 55 44)"><rect x="2" y="33" width="108" height="39" rx="5" fill="#f29a31"/><path d="M22 34V8H71L92 34Z" fill="#f6b843"/><path d="M32 15H65L78 34H32Z" fill="#d7f1ff"/><rect x="90" y="39" width="17" height="10" fill="#fff3b4"/><circle cx="24" cy="72" r="21" fill="#20232a"/><circle cx="24" cy="72" r="10" fill="#a9b3c1"/><circle cx="88" cy="72" r="21" fill="#20232a"/><circle cx="88" cy="72" r="10" fill="#a9b3c1"/></g></svg>
+          <span class="tile-label">Drive Mad<small>Driving · Physics</small></span>
+        </button>
+      </div>
+    </section>
+    <section id="drive-view" hidden>
 
     <!-- Drive Mad -->
-    <h1>Drive Mad</h1>
+    <div class="gamebar"><button type="button" class="back" id="back-home">← Home</button><h1>Drive Mad</h1></div>
     <div class="player" id="drive-player">
       <iframe src="https://play.fancade.com/5F084A0BCE06B710?max_w=2800&amp;max_h=2800" title="Drive Mad by Martin Magni" allow="fullscreen" allowfullscreen></iframe>
     </div>
@@ -36,6 +68,8 @@
       <button type="button" id="drive-fullscreen">⛶ Full screen</button>
       <a href="https://play.fancade.com/5F084A0BCE06B710" target="_blank" rel="noopener noreferrer">Open original player</a>
     </div>
+
+    </section>
 
     <!-- BitLife -->
     <h1>BitLife</h1>
@@ -51,6 +85,13 @@
   </main>
   <footer>SpikyGame is an independent personal gaming project, not affiliated with Fancade or Candywriter.</footer>
 <script>
+  const catalog=document.getElementById("catalog"),driveView=document.getElementById("drive-view");
+  const driveFrame=document.querySelector("#drive-player iframe"),driveSource=driveFrame.getAttribute("src");
+  driveFrame.removeAttribute("src");
+  function home(){driveView.hidden=true;catalog.hidden=false;driveFrame.removeAttribute("src");window.scrollTo(0,0);}
+  document.getElementById("open-drive").onclick=()=>{catalog.hidden=true;driveView.hidden=false;driveFrame.src=driveSource;window.scrollTo(0,0);};
+  document.getElementById("back-home").onclick=home;
+  document.getElementById("nav-home").onclick=home;
   document.getElementById("drive-fullscreen").addEventListener("click", async function(){
     const player=document.getElementById("drive-player");
     try{if(document.fullscreenElement){await document.exitFullscreen();}else if(player.requestFullscreen){await player.requestFullscreen();}else if(player.webkitRequestFullscreen){player.webkitRequestFullscreen();}else{alert("Full screen is not supported by this browser.");}}catch(e){alert("Full screen could not open in this browser.");}
