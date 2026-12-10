@@ -7,122 +7,88 @@
   <style>
     *{box-sizing:border-box}
     body{margin:0;background:#111218;color:#f3f3f7;font:15px Arial,sans-serif}
-    :root{color-scheme:dark;--surface:#191b23;--accent:#8c73ff}
-    header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:#171820;padding:16px 24px;border-bottom:1px solid #2b2c36;font-size:24px;font-weight:bold;letter-spacing:-1px}
+    :root{--accent:#8c73ff}
+    header{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:#171820;padding:16px 24px;border-bottom:1px solid #2b2c36;font-size:24px;font-weight:bold}
     header b{color:#a38aff}
-    main{max-width:1400px;padding:24px 24px 30px;margin-left:76px}
-    .navrail{position:fixed;left:0;top:61px;bottom:0;width:76px;border-right:1px solid #252730;background:#14151d;display:flex;flex-direction:column;align-items:center;padding:18px 5px;gap:12px}
+    main{max-width:1400px;padding:24px;margin-left:76px}
+    .navrail{position:fixed;left:0;top:61px;bottom:0;width:76px;border-right:1px solid #252730;background:#14151d;display:flex;flex-direction:column;align-items:center;padding:18px 5px}
     .navrail button{background:#26233a;color:#eee;border:0;border-radius:9px;padding:12px 8px;cursor:pointer;font-size:12px}
-    .sectionheading{font-size:23px;letter-spacing:-.5px;margin:14px 0 18px}
-    .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,235px));gap:12px;margin-bottom:30px}
-    .game-tile{position:relative;display:block;overflow:hidden;border:0;border-radius:13px;background:#272839;color:white;text-align:left;padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s;aspect-ratio:16/10}
-    .game-tile:hover,.game-tile:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
-    .game-tile svg{width:100%;height:100%;display:block}
-    .tile-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#131426ed);padding:23px 12px 10px;font-size:18px;font-weight:800}
-    .tile-label small{display:block;font-size:11px;font-weight:400;color:#d9d8e9;margin-top:4px}
-    .gamebar{display:flex;align-items:center;gap:12px;margin:0 0 14px}.gamebar h1{margin:0;flex:1}
-    .back{background:#2c2d39;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer;font:inherit}
-    .player{background:#0d0e10;border:1px solid #34353b;border-radius:8px;overflow:hidden;margin-bottom:20px}
-    iframe{display:block;width:100%;height:70vh;min-height:340px;max-height:760px;border:0}
+    .sectionheading{font-size:23px;margin:14px 0 18px}
+    .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:12px}
+    .game-tile{position:relative;overflow:hidden;border:0;border-radius:13px;background:#272839;color:white;cursor:pointer;aspect-ratio:16/10;transition:transform .15s,box-shadow .15s}
+    .game-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
+    .game-tile .bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#2a2b3d,#1e1f2b)}
+    .tile-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#131426ee);padding:20px 12px 10px;font-size:16px;font-weight:800}
+    .tile-label small{display:block;font-size:11px;font-weight:400;color:#c9c8d9;margin-top:3px}
+    .gamebar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .gamebar h1{margin:0;flex:1}
+    .back{background:#2c2d39;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer}
+    .player{background:#0d0e10;border:1px solid #34353b;border-radius:8px;overflow:hidden}
+    iframe{display:block;width:100%;height:70vh;min-height:360px;max-height:780px;border:0}
     .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:#aaa}
     a{color:#a5db62}
-    .fullscreen-btn{background:#292b31;color:#eee;border:1px solid #52545d;border-radius:6px;padding:10px 15px;cursor:pointer;font:inherit}
-    .player:fullscreen{width:100%;height:100%;border:0;border-radius:0;margin:0}
-    .player:fullscreen iframe{width:100%;height:100%;max-height:none}
-    .note{font-size:13px;color:#888;margin-top:6px}
+    .fullscreen-btn{background:#292b31;color:#eee;border:1px solid #52545d;border-radius:6px;padding:10px 15px;cursor:pointer}
+    .note{font-size:13px;color:#888;margin-top:8px}
     [hidden]{display:none!important}
-    footer{margin:0 24px 0 100px;padding:18px 0;border-top:1px solid #34353b;color:#aaa;font-size:12px}
-    @media(max-width:600px){.navrail{display:none}main{margin-left:0;padding:15px}footer{margin:0 15px}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-label{font-size:15px}}
+    footer{margin:30px 24px 0 100px;padding:18px 0;border-top:1px solid #34353b;color:#aaa;font-size:12px}
+    @media(max-width:700px){.navrail{display:none}main{margin-left:0;padding:15px}.arcade-grid{grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
 <body>
   <header>spiky<b>game</b></header>
-  <aside class="navrail"><button id="nav-home" type="button">⌂<br>Home</button></aside>
+  <aside class="navrail"><button id="nav-home">⌂<br>Home</button></aside>
 
   <main>
     <section id="catalog">
-      <h2 class="sectionheading">Featured games</h2>
-      <div class="arcade-grid">
-
-        <!-- Drive Mad -->
-        <button type="button" class="game-tile" data-game="drive" aria-label="Play Drive Mad">
-          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#458be2"/><stop offset="1" stop-color="#a8e1ff"/></linearGradient></defs><rect width="320" height="200" fill="url(#sky)"/><path d="M0 128L85 58 165 122 220 85 320 148V200H0Z" fill="#648caa"/><path d="M0 150L92 137 183 112 320 83V200H0Z" fill="#cfb78f"/><path d="M0 149L92 136 183 111 320 82" fill="none" stroke="#f8e9c8" stroke-width="8"/><g transform="translate(105 68) rotate(-15 55 44)"><rect x="2" y="33" width="108" height="39" rx="5" fill="#f29a31"/><path d="M22 34V8H71L92 34Z" fill="#f6b843"/><path d="M32 15H65L78 34H32Z" fill="#d7f1ff"/><rect x="90" y="39" width="17" height="10" fill="#fff3b4"/><circle cx="24" cy="72" r="21" fill="#20232a"/><circle cx="24" cy="72" r="10" fill="#a9b3c1"/><circle cx="88" cy="72" r="21" fill="#20232a"/><circle cx="88" cy="72" r="10" fill="#a9b3c1"/></g></svg>
-          <span class="tile-label">Drive Mad<small>Driving · Physics</small></span>
-        </button>
-
-        <!-- Roper -->
-        <button type="button" class="game-tile" data-game="roper" aria-label="Play Roper">
-          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#2d3a4a"/><rect x="0" y="140" width="320" height="60" fill="#3d4f3a"/><circle cx="80" cy="120" r="28" fill="#f0c14b"/><path d="M80 92 Q120 40 180 70" fill="none" stroke="#e8b86d" stroke-width="6"/><circle cx="180" cy="70" r="8" fill="#c9a66b"/><text x="160" y="175" text-anchor="middle" fill="#fff" font-family="Arial Black" font-size="26">ROPER</text></svg>
-          <span class="tile-label">Roper<small>One-button Platformer</small></span>
-        </button>
-
-        <!-- Odd Bot -->
-        <button type="button" class="game-tile" data-game="oddbot" aria-label="Play Odd Bot">
-          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#5b4d8a"/><circle cx="160" cy="95" r="50" fill="#c9b6ff"/><circle cx="145" cy="85" r="8" fill="#2a1f4a"/><circle cx="175" cy="85" r="8" fill="#2a1f4a"/><rect x="140" y="110" width="40" height="12" rx="6" fill="#2a1f4a"/><text x="160" y="175" text-anchor="middle" fill="#fff" font-family="Arial Black" font-size="24">ODD BOT</text></svg>
-          <span class="tile-label">Odd Bot<small>Puzzle · Physics</small></span>
-        </button>
-
-        <!-- BitLife -->
-        <button type="button" class="game-tile" data-game="bitlife" aria-label="Play BitLife">
-          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="200" fill="#e83c3c"/><circle cx="160" cy="95" r="58" fill="#fff"/><path d="M160 55c-18 0-32 14-32 32 0 22 32 48 32 48s32-26 32-48c0-18-14-32-32-32z" fill="#e83c3c"/><circle cx="145" cy="85" r="5" fill="#fff"/><circle cx="175" cy="85" r="5" fill="#fff"/><path d="M148 108 Q160 118 172 108" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="160" y="175" text-anchor="middle" fill="#fff" font-family="Arial Black" font-size="28">BitLife</text></svg>
-          <span class="tile-label">BitLife<small>Life Simulator</small></span>
-        </button>
-
-      </div>
+      <h2 class="sectionheading">Featured Games</h2>
+      <div class="arcade-grid" id="grid"></div>
     </section>
 
-    <!-- Game views -->
     <section id="game-view" hidden>
       <div class="gamebar">
-        <button type="button" class="back" id="back-home">← Home</button>
+        <button class="back" id="back-home">← Home</button>
         <h1 id="game-title">Game</h1>
       </div>
       <div class="player" id="game-player">
-        <iframe id="game-frame" src="" title="Game" allow="fullscreen" allowfullscreen></iframe>
+        <iframe id="game-frame" allow="fullscreen" allowfullscreen></iframe>
       </div>
       <div class="bar">
         <span id="game-credit"></span>
-        <button type="button" class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
-        <a id="game-link" href="#" target="_blank" rel="noopener noreferrer">Open original</a>
+        <button class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
+        <a id="game-link" href="#" target="_blank" rel="noopener">Open original</a>
       </div>
       <p class="note" id="game-note" hidden></p>
     </section>
   </main>
 
-  <footer>SpikyGame is an independent personal gaming project, not affiliated with Fancade or Candywriter.</footer>
+  <footer>SpikyGame — independent project. Games belong to their respective creators.</footer>
 
 <script>
-  const games = {
-    drive: {
-      title: "Drive Mad",
-      src: "https://play.fancade.com/5F084A0BCE06B710?max_w=2800&max_h=2800",
-      credit: "Drive Mad · Martin Magni / Fancade",
-      link: "https://play.fancade.com/5F084A0BCE06B710",
-      note: ""
-    },
-    roper: {
-      title: "Roper",
-      src: "https://play.fancade.com/5EA3060C267794F9?max_w=2800&max_h=2800",
-      credit: "Roper · Martin Magni / Fancade",
-      link: "https://play.fancade.com/5EA3060C267794F9",
-      note: ""
-    },
-    oddbot: {
-      title: "Odd Bot",
-      src: "https://play.fancade.com/5D01F70D3373F2DD?max_w=2800&max_h=2800",
-      credit: "Odd Bot · Martin Magni / Fancade",
-      link: "https://play.fancade.com/5D01F70D3373F2DD",
-      note: ""
-    },
-    bitlife: {
-      title: "BitLife",
-      src: "https://sciencemathedu.github.io/bitlife/",
-      credit: "BitLife · Unofficial browser version",
-      link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife",
-      note: "This is an unofficial web version. The real BitLife is only available as a mobile app."
-    }
-  };
+  // ====================== GAMES LIST ======================
+  // Add more games here easily. Keep src working.
+  const games = [
+    // Fancade (limited)
+    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
+    { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
+    { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
 
+    // Other companies / sources
+    { id: "bitlife", title: "BitLife", emoji: "👶", genre: "Life Sim", src: "https://sciencemathedu.github.io/bitlife/", credit: "Unofficial web version", link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife", note: "Unofficial browser version of BitLife" },
+    { id: "snake", title: "Snake", emoji: "🐍", genre: "Arcade", src: "https://gamezipper.com/snake/", credit: "GameZipper", link: "https://gamezipper.com/snake/" },
+    { id: "2048", title: "2048", emoji: "🔢", genre: "Puzzle", src: "https://gamezipper.com/2048/", credit: "GameZipper", link: "https://gamezipper.com/2048/" },
+    { id: "tetris", title: "Tetris", emoji: "🧱", genre: "Puzzle", src: "https://gamezipper.com/tetris/", credit: "GameZipper", link: "https://gamezipper.com/tetris/" },
+    { id: "slope", title: "Slope", emoji: "⛷️", genre: "Endless", src: "https://gamezipper.com/slope/", credit: "GameZipper", link: "https://gamezipper.com/slope/" },
+    { id: "flappy", title: "Flappy Bird", emoji: "🐦", genre: "Arcade", src: "https://gamezipper.com/flappy-wings/", credit: "GameZipper", link: "https://gamezipper.com/flappy-wings/" },
+    { id: "breakout", title: "Breakout", emoji: "🏓", genre: "Arcade", src: "https://gamezipper.com/breakout/", credit: "GameZipper", link: "https://gamezipper.com/breakout/" },
+    { id: "minesweeper", title: "Minesweeper", emoji: "💣", genre: "Puzzle", src: "https://gamezipper.com/minesweeper/", credit: "GameZipper", link: "https://gamezipper.com/minesweeper/" },
+    { id: "pacman", title: "Pac-Man", emoji: "👻", genre: "Arcade", src: "https://gamezipper.com/pacman/", credit: "GameZipper", link: "https://gamezipper.com/pacman/" },
+    { id: "pong", title: "Pong", emoji: "🎾", genre: "Classic", src: "https://gamezipper.com/pong/", credit: "GameZipper", link: "https://gamezipper.com/pong/" },
+    { id: "sudoku", title: "Sudoku", emoji: "9️⃣", genre: "Puzzle", src: "https://gamezipper.com/sudoku/", credit: "GameZipper", link: "https://gamezipper.com/sudoku/" },
+    { id: "chess", title: "Chess", emoji: "♟️", genre: "Strategy", src: "https://gamezipper.com/chess/", credit: "GameZipper", link: "https://gamezipper.com/chess/" },
+  ];
+
+  // ====================== RENDER ======================
+  const grid = document.getElementById("grid");
   const catalog = document.getElementById("catalog");
   const gameView = document.getElementById("game-view");
   const frame = document.getElementById("game-frame");
@@ -131,6 +97,29 @@
   const linkEl = document.getElementById("game-link");
   const noteEl = document.getElementById("game-note");
 
+  games.forEach(g => {
+    const btn = document.createElement("button");
+    btn.className = "game-tile";
+    btn.innerHTML = `
+      <div class="bg">${g.emoji}</div>
+      <span class="tile-label">${g.title}<small>${g.genre}</small></span>
+    `;
+    btn.onclick = () => openGame(g);
+    grid.appendChild(btn);
+  });
+
+  function openGame(g) {
+    catalog.hidden = true;
+    gameView.hidden = false;
+    titleEl.textContent = g.title;
+    creditEl.textContent = g.credit;
+    linkEl.href = g.link;
+    noteEl.textContent = g.note || "";
+    noteEl.hidden = !g.note;
+    frame.src = g.src;
+    window.scrollTo(0, 0);
+  }
+
   function home() {
     gameView.hidden = true;
     catalog.hidden = false;
@@ -138,44 +127,17 @@
     window.scrollTo(0, 0);
   }
 
-  document.querySelectorAll(".game-tile").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.game;
-      const g = games[id];
-      if (!g) return;
-
-      catalog.hidden = true;
-      gameView.hidden = false;
-      titleEl.textContent = g.title;
-      creditEl.textContent = g.credit;
-      linkEl.href = g.link;
-      linkEl.textContent = id === "bitlife" ? "Official app" : "Open original player";
-      noteEl.textContent = g.note;
-      noteEl.hidden = !g.note;
-      frame.src = g.src;
-      window.scrollTo(0, 0);
-    });
-  });
-
   document.getElementById("back-home").onclick = home;
   document.getElementById("nav-home").onclick = home;
 
-  document.getElementById("fullscreen-btn").addEventListener("click", async () => {
+  document.getElementById("fullscreen-btn").onclick = async () => {
     const player = document.getElementById("game-player");
     try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else if (player.requestFullscreen) {
-        await player.requestFullscreen();
-      } else if (player.webkitRequestFullscreen) {
-        player.webkitRequestFullscreen();
-      } else {
-        alert("Full screen is not supported by this browser.");
-      }
-    } catch (e) {
-      alert("Full screen could not open.");
-    }
-  });
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (player.requestFullscreen) await player.requestFullscreen();
+      else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+    } catch(e) {}
+  };
 </script>
 </body>
 </html>
