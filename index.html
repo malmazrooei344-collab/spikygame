@@ -16,6 +16,9 @@
     .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:#aaa}
     a{color:#a5db62}
     footer{border-top:1px solid #34353b;color:#aaa;font-size:12px;padding-top:15px;margin-top:25px}
+    #drive-fullscreen{background:#292b31;color:#eee;border:1px solid #52545d;border-radius:6px;padding:10px 15px;cursor:pointer;font:inherit}
+    #drive-player:fullscreen{width:100%;height:100%;border:0;border-radius:0;margin:0}
+    #drive-player:fullscreen iframe{width:100%;height:100%;max-height:none}
     .note{font-size:13px;color:#888;margin-top:6px}
   </style>
 </head>
@@ -25,11 +28,12 @@
 
     <!-- Drive Mad -->
     <h1>Drive Mad</h1>
-    <div class="player">
+    <div class="player" id="drive-player">
       <iframe src="https://play.fancade.com/5F084A0BCE06B710?max_w=2800&amp;max_h=2800" title="Drive Mad by Martin Magni" allow="fullscreen" allowfullscreen></iframe>
     </div>
     <div class="bar">
       <span>Drive Mad · Martin Magni / Fancade</span>
+      <button type="button" id="drive-fullscreen">⛶ Full screen</button>
       <a href="https://play.fancade.com/5F084A0BCE06B710" target="_blank" rel="noopener noreferrer">Open original player</a>
     </div>
 
@@ -46,5 +50,11 @@
 
   </main>
   <footer>SpikyGame is an independent personal gaming project, not affiliated with Fancade or Candywriter.</footer>
+<script>
+  document.getElementById("drive-fullscreen").addEventListener("click", async function(){
+    const player=document.getElementById("drive-player");
+    try{if(document.fullscreenElement){await document.exitFullscreen();}else if(player.requestFullscreen){await player.requestFullscreen();}else if(player.webkitRequestFullscreen){player.webkitRequestFullscreen();}else{alert("Full screen is not supported by this browser.");}}catch(e){alert("Full screen could not open in this browser.");}
+  });
+</script>
 </body>
 </html>
