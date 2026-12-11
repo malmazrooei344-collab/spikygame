@@ -57,6 +57,16 @@
     #dev-message{position:fixed;z-index:60;bottom:20px;left:50%;transform:translateX(-50%);padding:15px 20px;background:#293e4a;color:white;border:1px solid #77b6bc;border-radius:10px;max-width:90%;text-align:center}
     #game-player:fullscreen{border:0;width:100%;height:100%}#game-player:fullscreen iframe{width:100%;height:100%;max-height:none}
   header{justify-content:space-between;gap:20px}.search-wrap{display:flex;align-items:center;gap:10px;background:#252735;border:1px solid #393c4d;border-radius:12px;padding:10px 14px;width:min(440px,55vw);color:#bfc1d0}.search-wrap input{width:100%;background:none;border:0;outline:none;color:#fff;font:15px Arial}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:28px;border-radius:16px;background:linear-gradient(110deg,#25233c,#42327a);margin-bottom:20px}.hero h1{font-size:clamp(23px,4vw,38px);margin:9px 0}.hero p{color:#d6d3e6;margin:0}.eyebrow{font-size:11px;letter-spacing:2px;color:#c3b5ff}.hero-play,#categories button{border:0;border-radius:9px;color:#fff;background:#393b4c;padding:11px 15px;cursor:pointer;font-weight:bold}.hero-play,#categories button[aria-pressed=true]{background:#7658eb}#categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.arcade-grid{max-width:none;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.game-tile .text-cover{font-size:22px;font-weight:bold;text-align:center;padding:10px 10px 30px;background:linear-gradient(135deg,#36455e,#24213d)}.text-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.game-tile .tile-label{text-align:left}.game-tile:has(.text-cover):not(:has(img)) .tile-label{font-size:0;background:none}.game-tile:has(.text-cover):not(:has(img)) .tile-label small{font-size:11px}@media(max-width:700px){header{padding:12px}.hero{padding:18px;flex-wrap:wrap}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}footer{margin-left:15px}}
+
+    body{background:#101116}header{height:70px;background:#16171e;padding:12px 24px;position:sticky}.navrail{top:70px;width:76px}main{max-width:1600px;margin-right:auto;padding:20px 24px 36px}
+    #categories{position:sticky;top:70px;z-index:4;background:#101116;padding:9px 0 14px;margin:0 0 14px;gap:7px}
+    #categories button{font-size:13px;padding:10px 15px;background:#24262f;border:1px solid #343641;border-radius:20px}#categories button[aria-pressed=true]{background:#7655ed;border-color:#8b70f8}
+    .spotlight{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:130px 130px;gap:10px;margin-bottom:28px}.spotlight .game-tile{aspect-ratio:auto;width:100%;height:100%;min-width:0}.spotlight .game-tile:first-child{grid-row:span 2}.spotlight .game-tile:nth-child(4){grid-column:span 2}.spotlight .tile-label{font-size:20px}.spotlight .game-tile:first-child .tile-label{font-size:28px;padding:42px 20px 17px}
+    .shelf-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px;gap:10px}.shelf-head h2{font-size:21px;margin:0}.shelf-head button{background:none;border:0;color:#c5b5ff;font-weight:700;cursor:pointer;padding:8px}.shelf-head span{font-size:12px;color:#aaa}
+    .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,205px);gap:10px;overflow-x:auto;padding:4px 3px 13px;scrollbar-width:thin}
+    .game-tile{padding:0;border:1px solid #292b34;border-radius:12px;min-width:0}.game-tile:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent)}.arcade-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
+    .game-tile .tile-label{padding:22px 11px 10px;background:linear-gradient(transparent,#11121be8)}.game-tile:has(.text-cover):not(:has(img)) .tile-label{font-size:0;background:none}.game-tile .text-cover{font-size:clamp(16px,2vw,22px)}
+    @media(max-width:700px){header{padding:10px 14px;height:62px}.search-wrap{padding:8px 10px}main{padding:13px;margin:0}#categories{top:62px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}.spotlight{grid-template-columns:1fr 1fr;grid-template-rows:140px 100px 100px}.spotlight .game-tile:first-child{grid-row:auto;grid-column:span 2}.spotlight .game-tile:nth-child(4){grid-column:span 2}.spotlight .game-tile:first-child .tile-label{font-size:22px}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{grid-auto-columns:155px}}
 </style>
 </head>
 <body>
@@ -65,7 +75,7 @@
 
   <main>
     <section id="catalog">
-      <div class="hero"><div><span class="eyebrow">SPIKYGAME ARCADE</span><h1>Find your next game.</h1><p>Racing, adventures, sports and more.</p></div><button class="hero-play" id="hero-drive">Play Drive Mad</button></div><nav id="categories" aria-label="Game categories"></nav><h2 class="sectionheading" id="catalog-heading">All games</h2><p id="empty-games" hidden>No games match your search.</p>
+      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
       <div class="arcade-grid" id="grid"></div>
     </section>
 
@@ -149,6 +159,13 @@
     {"id":"train-miner","title":"Train Miner","genre":"Arcade","src":"https://play.famobi.com/train-miner","credit":"Famobi / respective developer","link":"https://games.famobi.com/train-miner"},
     {"id":"sushi-roll","title":"Sushi Roll","genre":"Arcade","src":"https://play.famobi.com/sushi-roll","credit":"Famobi / respective developer","link":"https://games.famobi.com/sushi-roll"},
     {"id":"supermarket-simulator-store-manager","title":"Supermarket Simulator Store Manager","genre":"Simulation","src":"https://play.famobi.com/supermarket-simulator-store-manager","credit":"Famobi / respective developer","link":"https://games.famobi.com/supermarket-simulator-store-manager"},
+    {"id":"rolling-balls-sea-race","title":"Rolling Balls Sea Race","genre":"3D · Racing · Two player","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/rolling-balls-sea-race","link":"https://playgama.com/game/rolling-balls-sea-race","cover":"https://static.playgama.com/p-img/pg/rolling-balls-sea-race/big-preview/d466ea61229e46968e35839041978ca0?width=1200"},
+    {"id":"ragdoll-soccer","title":"Ragdoll Soccer","genre":"Sports · Two player","credit":"x7-games / Playgama","src":"https://playgama.com/export/game/ragdoll-soccer","link":"https://playgama.com/game/ragdoll-soccer","cover":"https://static.playgama.com/p-img/pg/backfill/game-86412/preview/bd19ea7af895a2e63c3c139ad172752a7abc1fdcf5edbbe64bf0f60441eea613?width=448"},
+    {"id":"basket-sport-stars","title":"Basket Sport Stars","genre":"Sports · Two player","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/basket-sport-stars","link":"https://playgama.com/game/basket-sport-stars"},
+    {"id":"parkour-runner-3d","title":"Parkour Runner 3D","genre":"3D · Parkour · Adventure","credit":"Mayaavi game studio / Playgama","src":"https://playgama.com/export/game/parkour-runner-3d","link":"https://playgama.com/game/parkour-runner-3d"},
+    {"id":"obby-parkour-wonders","title":"Obby: Parkour Wonders","genre":"3D · Parkour · Adventure","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/obby-parkour-wonders","link":"https://playgama.com/game/obby-parkour-wonders"},
+    {"id":"car-parking-driving-game","title":"Car Parking Driving Game","genre":"3D · Racing · Simulation","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/car-parking-driving-game","link":"https://playgama.com/game/car-parking-driving-game"},
+    {"id":"cars-arena","title":"Cars Arena","genre":"3D · Racing","credit":"Famobi / respective developer","src":"https://play.famobi.com/cars-arena","link":"https://games.famobi.com/cars-arena"},
   ];
 
   // ====================== RENDER ======================
@@ -170,6 +187,8 @@
     const btn = document.createElement("button");
     btn.className = "game-tile";
     btn.dataset.gameId=g.id;
+    btn.type="button";
+    btn.setAttribute("aria-label",g.title);
     btn.innerHTML = `
       ${covers[g.id] || cardColors[g.id] ? `<div class="cover-art" style="--card-color:${cardColors[g.id] || "#303346"}"><span class="cover-name">${g.title}</span>${covers[g.id] ? `<img src="${covers[g.id].replace(/&/g,"&amp;")}" alt="${g.title} game artwork" loading="lazy">` : ""}</div>` : `<div class="bg">${g.emoji}</div>`}
       <span class="tile-label">${g.title}<small>${g.genre}</small></span>
@@ -177,17 +196,25 @@
     const img=btn.querySelector(".cover-art img");
     if(localArt[g.id]){const localImg=img||document.createElement("img");localImg.alt=g.title+" illustration";localImg.src=localCover(g);if(!img)btn.querySelector(".cover-art").appendChild(localImg);}else if(img){img.addEventListener("error",()=>img.remove(),{once:true});}
     if(extraIds.has(g.id)){const img2=document.createElement("img");img2.alt="";img2.loading="lazy";img2.src="https://img.cdn.famobi.com/portal/html5games/images/tmp/"+g.id.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("")+"Teaser.jpg";img2.onerror=()=>img2.remove();const bg=btn.querySelector(".bg");if(bg){bg.textContent=g.title;bg.classList.add("text-cover");bg.appendChild(img2);}}
+    if(g.cover){const old=btn.querySelector(".bg");if(old){old.textContent=g.title;old.classList.add("text-cover");const pic=document.createElement("img");pic.alt="";pic.loading="lazy";pic.src=g.cover;pic.onerror=()=>pic.remove();old.appendChild(pic);}}
+    else if(g.id!=="bitlife"&&btn.querySelector(".bg")&&!extraIds.has(g.id)){const fallback=btn.querySelector(".bg");fallback.classList.add("text-cover");fallback.textContent=g.title;}
     btn.onclick = () => openGame(g);
     grid.appendChild(btn);
   });
 
   const search=document.getElementById("game-search"),cats=document.getElementById("categories");let category="All",activeGame=null;
-  const categoryNames=["All","Racing","Two player","Sports","Adventure","3D","Arcade","Puzzle","Simulation"];
-  function matchesCategory(g){if(category==="All")return true;if(category==="Two player")return /two.player|2 players/i.test(g.genre);if(category==="Racing")return /racing|driving/i.test(g.genre);if(category==="Adventure")return /adventure|platform/i.test(g.genre);return g.genre.toLowerCase().includes(category.toLowerCase());}
-  function filterGames(){let count=0;const q=search.value.trim().toLowerCase();for(const tile of grid.children){const g=games.find(x=>x.id===tile.dataset.gameId);if(!g)continue;tile.hidden=!(matchesCategory(g)&&(g.title+" "+g.genre).toLowerCase().includes(q));if(!tile.hidden)count++;}document.getElementById("catalog-heading").textContent=(category==="All"?"All games":category)+" · "+count;document.getElementById("empty-games").hidden=count!==0;}
+  const categoryNames=["All","3D","Two player","Racing","Parkour","Sports","Adventure","Arcade","Puzzle","Simulation"];
+  const threeIds=new Set(["drive","moto","moto-x3m-pool-party","funrace","obby","basket3d","cars-arena","rolling-balls-sea-race","parkour-runner-3d","obby-parkour-wonders","car-parking-driving-game","bus-parking-3d","crowd-run-3d","stair-race-3d","color-tunnel","tower-crash-3d","3d-bowling","3d-free-kick","parking-jam"]);
+  function matchesCategory(g){if(category==="All")return true;if(category==="3D")return threeIds.has(g.id)||/3d/i.test(g.genre);if(category==="Parkour")return /parkour|obby|obstacle/i.test(g.title+" "+g.genre);if(category==="Two player")return /two.player|2 players/i.test(g.genre);if(category==="Racing")return /racing|driving/i.test(g.genre);if(category==="Adventure")return /adventure|platform/i.test(g.genre);return g.genre.toLowerCase().includes(category.toLowerCase());}
+  function filterGames(){let count=0;const q=search.value.trim().toLowerCase();for(const tile of grid.children){const g=games.find(x=>x.id===tile.dataset.gameId);if(!g)continue;tile.hidden=!(matchesCategory(g)&&(g.title+" "+g.genre).toLowerCase().includes(q));if(!tile.hidden)count++;}document.getElementById("catalog-heading").textContent=(category==="All"?"All games":category)+" · "+count;document.getElementById("empty-games").hidden=count!==0;document.getElementById("featured-area").hidden=category!=="All"||!!q;document.getElementById("catalog-count").textContent=count+" titles";}
   for(const name of categoryNames){const b=document.createElement("button");b.textContent=name;b.type="button";b.setAttribute("aria-pressed",String(name===category));b.onclick=()=>{category=name;for(const c of cats.children)c.setAttribute("aria-pressed",String(c===b));filterGames()};cats.appendChild(b);}
   search.addEventListener("input",()=>{if(catalog.hidden)home();filterGames()});
-  document.getElementById("hero-drive").onclick=()=>openGame(games.find(g=>g.id==="drive"));
+  function selectCategory(name){category=name;for(const b of cats.children)b.setAttribute("aria-pressed",String(b.textContent===name));filterGames();window.scrollTo(0,0);}
+  document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>selectCategory(b.dataset.filter));
+  function copyTile(id,container,featured=false){const src=Array.from(grid.children).find(t=>t.dataset.gameId===id),g=games.find(x=>x.id===id);if(!src||!g)return;const card=src.cloneNode(true);card.onclick=()=>openGame(g);card.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));if(featured)card.classList.add("spotlight-tile");container.appendChild(card);}
+  ["drive","moto","obby","rolling-balls-sea-race"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
+  ["cars-arena","rolling-balls-sea-race","parkour-runner-3d","obby-parkour-wonders","car-parking-driving-game","funrace","crowd-run-3d","color-tunnel","stair-race-3d"].forEach(id=>copyTile(id,document.getElementById("three-shelf")));
+  ["rolling-balls-sea-race","ragdoll-soccer","basket-sport-stars","basketstars","soccer-heads","chess-classic","4-in-a-row"].forEach(id=>copyTile(id,document.getElementById("two-shelf")));
   document.getElementById("reload-game").onclick=()=>{if(activeGame)frame.src=activeGame.src};
   filterGames();
   function openGame(g) {
@@ -200,6 +227,7 @@
     linkEl.href = g.link;
     noteEl.textContent = g.note || "";
     noteEl.hidden = !g.note;
+    frame.title=g.title;
     frame.src = g.src;
     window.scrollTo(0, 0);
   }
