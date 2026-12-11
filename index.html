@@ -32,11 +32,19 @@
     [hidden]{display:none!important}
     footer{margin:30px 24px 0 100px;padding:18px 0;border-top:1px solid #34353b;color:#aaa;font-size:12px}
     @media(max-width:700px){.navrail{display:none}main{margin-left:0;padding:15px}.arcade-grid{grid-template-columns:repeat(2,1fr)}}
+      .game-tile:has(.cover-art){padding:0;text-align:left}
+    .cover-art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,var(--card-color),#151820)}
+    .cover-name{font-size:clamp(19px,3vw,30px);font-weight:900;letter-spacing:-.8px;text-align:center;padding:12px 8px 30px;line-height:1.05}
+    .cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .cover-art img[src*="fancade-drive-mad"]{object-position:center 68%}
+    .game-tile:has(.cover-art img) .tile-label{padding-top:22px;font-size:15px;background:linear-gradient(transparent,#10111bd9)}
+    .navrail button{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .navrail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
   </style>
 </head>
 <body>
   <header>spiky<b>game</b></header>
-  <aside class="navrail"><button id="nav-home">⌂<br>Home</button></aside>
+  <aside class="navrail"><button id="nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" stroke-linejoin="round" stroke-linecap="round"/></svg>Home</button></aside>
 
   <main>
     <section id="catalog">
@@ -97,13 +105,17 @@
   const linkEl = document.getElementById("game-link");
   const noteEl = document.getElementById("game-note");
 
+  const covers = {"drive":"https://www.fancade.com/press/fancade-drive-mad.png","roper":"https://doodlejump-2.io/data/image/game/roper/roper.png","oddbot":"https://imgk.gombis.com/i/odd-bot-fancade/20230314053526/8c6b31423171baa5b4777a87aed836fe.png?fit=crop&format=jpg&height=630&metadata=none&quality=90&width=1200"};
+  const cardColors = {"2048":"#87602e","snake":"#27653d","tetris":"#454c90","slope":"#236350","flappy":"#397ea1","breakout":"#904d38","minesweeper":"#4d586b","pacman":"#414783","pong":"#3c5557","sudoku":"#56608b","chess":"#665144"};
   games.forEach(g => {
     const btn = document.createElement("button");
     btn.className = "game-tile";
     btn.innerHTML = `
-      <div class="bg">${g.emoji}</div>
+      ${covers[g.id] || cardColors[g.id] ? `<div class="cover-art" style="--card-color:${cardColors[g.id] || "#303346"}"><span class="cover-name">${g.title}</span>${covers[g.id] ? `<img src="${covers[g.id].replace(/&/g,"&amp;")}" alt="${g.title} game artwork" loading="lazy">` : ""}</div>` : `<div class="bg">${g.emoji}</div>`}
       <span class="tile-label">${g.title}<small>${g.genre}</small></span>
     `;
+    const img=btn.querySelector(".cover-art img");
+    if(img) img.addEventListener("error",()=>img.remove(),{once:true});
     btn.onclick = () => openGame(g);
     grid.appendChild(btn);
   });
