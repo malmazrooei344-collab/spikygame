@@ -298,6 +298,7 @@
 
     // Rhythm + Fan FNAF
     { id: "cuphead-fan", title: "Cuphead: Cupooie (Fan Game)", genre: "Arcade · Action", src: "https://scratch.mit.edu/projects/1089180982/embed", credit: "CatMaster165 / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/1089180982_480x360.png", note: "Independent Cuphead-inspired boss battle, not the original commercial game." },
+    {"id":"cuphead-wally","title":"Cuphead: Wally Warbles (Fan Remake)","genre":"Arcade · Action","src":"https://scratch.mit.edu/projects/178944041/embed","credit":"PizzaGut / Scratch","cover":"https://uploads.scratch.mit.edu/get_image/project/178944041_480x360.png","note":"Unofficial recreation of the Wally Warbles boss battle from Cuphead. Keyboard controls may be needed."},
     { id: "bendy-fan", title: "Bendy and the Ink Machine 2D (Fan Game)", genre: "Spooky · Adventure", src: "https://scratch.mit.edu/projects/225355863/embed", credit: "Bendy-the-ink-demon / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/225355863_480x360.png", note: "Unofficial 2D fan recreation of Chapter One." },
     { id: "hello-neighbor-fan", title: "Hello Neighbor (3D Fan Game)", genre: "Spooky · 3D · Adventure", src: "https://scratch.mit.edu/projects/1066488405/embed", credit: "BetaMan55 / Scratch · unofficial fan game, based on griffpatch’s 3D maze", cover: "https://uploads.scratch.mit.edu/get_image/project/1066488405_480x360.png", note: "Fan-made maze recreation, not the original commercial game." },
     { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (free on Newgrounds)", note: "Official free version. Some browsers block the iframe — open the credit link if needed." },
@@ -473,7 +474,7 @@
     container.appendChild(makeTile(g));
   }
 
-  ["drive","floppy-bird","chicken-hop","doodle-jump","2048","monster-tracks","dino-bros","hexgl","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["drive","floppy-bird","chicken-hop","doodle-jump","2048","monster-tracks","dino-bros","hexgl","cuphead-wally","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
   ["bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
   ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing","monster-tracks","hexgl","roller"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
