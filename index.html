@@ -67,7 +67,20 @@
     .game-tile{padding:0;border:1px solid #292b34;border-radius:12px;min-width:0}.game-tile:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent)}.arcade-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
     .game-tile .tile-label{padding:22px 11px 10px;background:linear-gradient(transparent,#11121be8)}.game-tile:has(.text-cover):not(:has(img)) .tile-label{font-size:0;background:none}.game-tile .text-cover{font-size:clamp(16px,2vw,22px)}
     @media(max-width:700px){header{padding:10px 14px;height:62px}.search-wrap{padding:8px 10px}main{padding:13px;margin:0}#categories{top:62px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}.spotlight{grid-template-columns:1fr 1fr;grid-template-rows:140px 100px 100px}.spotlight .game-tile:first-child{grid-row:auto;grid-column:span 2}.spotlight .game-tile:nth-child(4){grid-column:span 2}.spotlight .game-tile:first-child .tile-label{font-size:22px}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{grid-auto-columns:155px}}
-</style>
+
+    :root{--accent:#f4a261;color-scheme:dark}
+    body{background:#141817;color:#f2f1e8}
+    header{background:#1b211e;border-bottom:1px solid #323d35;height:72px}
+    header b{color:#f4ad73} .navrail{background:#1a201d;border-color:#323d35;top:72px}
+    .navrail button{background:#303e35;color:#f1c69e}.search-wrap{background:#262e29;border-color:#3e4b40}
+    #categories{background:#141817;top:72px}#categories button{background:#252f28;border-color:#3b473e;color:#e8eee5}#categories button[aria-pressed=true]{background:#efaa72;color:#252019;border-color:#efaa72}
+    .feature-intro{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;margin-bottom:16px;border:1px solid #39473c;border-radius:8px;background:#222e26}
+    .edition-label{font-size:11px;letter-spacing:2px;color:#f1be8b;font-weight:700}.feature-intro h1{font-size:clamp(25px,4vw,43px);margin:8px 0 5px;letter-spacing:-1.7px}.feature-intro p{margin:0;color:#b7c6b8}.edition-mark{font-size:clamp(36px,7vw,80px);font-weight:900;letter-spacing:-5px;color:#d4d9c9}.edition-mark span{color:#efaa72}
+    .game-tile{border-radius:8px;border-color:#3a453d;background:#27332b}.game-tile .tile-label{background:linear-gradient(transparent,#121916ed)}.shelf-head button{color:#f3bc8a}.shelf-head h2{letter-spacing:-.4px}
+    .edition-cover{position:absolute;inset:0}.edition-cover svg{width:100%;height:100%;object-fit:cover}.edition-cover+.tile-label{font-size:15px!important}
+    .player{background:#101412;border-color:#39473c}.fullscreen-btn,.back{background:#303e35;border-color:#48574c;color:#f3f1e7}.dev-panel{background:#262f29;border-color:#48574c}footer{border-color:#39473c}
+    @media(max-width:700px){header{height:62px}#categories{top:62px}.feature-intro{padding:15px}.edition-mark{letter-spacing:-2px}}
+  </style>
 </head>
 <body>
   <header><span>spiky<b>game</b></span><label class="search-wrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="game-search" type="search" placeholder="Search games" aria-label="Search games"></label></header>
@@ -75,7 +88,7 @@
 
   <main>
     <section id="catalog">
-      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
+      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="feature-intro"><div><span class="edition-label">THE ARCADE / V3</span><h1>Explore the arcade.</h1><p>Race, explore and play together.</p></div><span class="edition-mark">SG<span>.</span></span></div><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>Spooky adventures</h2><button type="button" data-filter="Spooky">View all</button></div><div class="shelf" id="spooky-shelf"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
       <div class="arcade-grid" id="grid"></div>
     </section>
 
@@ -96,7 +109,7 @@
     </section>
   </main>
 
-  <aside class="dev-panel" id="dev-panel" hidden aria-label="Local developer preview"><h2>Developer preview</h2><button type="button" id="dev-close">Close</button><p>Local preview only. Changes affect this tab, not other visitors. The demo PIN is visible in the public code and is not real authentication.</p><form id="dev-lock"><label for="dev-pin">Demo PIN</label><input id="dev-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4"><button type="submit">Unlock</button><p id="dev-error" role="status"></p></form><div id="dev-tools" hidden><div class="dev-actions"><label>Accent <select id="dev-accent"><option value="#8c73ff">Purple</option><option value="#a5db62">Green</option><option value="#62b5ef">Blue</option></select></label><button id="dev-size" type="button">Toggle card size</button><button id="dev-preview" type="button">Preview friendly surprise</button><button id="dev-drive" type="button">Test Drive Mad</button><button id="dev-reset" type="button">Reset preview</button></div></div></aside><div id="dev-message" role="status" hidden>Surprise! You found the developer preview.</div><footer>SpikyGame — independent project. Games belong to their respective creators.</footer>
+  <aside class="dev-panel" id="dev-panel" hidden aria-label="Local developer preview"><h2>Developer preview</h2><button type="button" id="dev-close">Close</button><p>Local preview only. Changes affect this tab, not other visitors. The demo PIN is visible in the public code and is not real authentication.</p><form id="dev-lock"><label for="dev-pin">Demo PIN</label><input id="dev-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4"><button type="submit">Unlock</button><p id="dev-error" role="status"></p></form><div id="dev-tools" hidden><div class="dev-actions"><label>Accent <select id="dev-accent"><option value="#f4a261">Amber</option><option value="#a5db62">Green</option><option value="#62b5ef">Blue</option></select></label><button id="dev-size" type="button">Toggle card size</button><button id="dev-preview" type="button">Preview friendly surprise</button><button id="dev-drive" type="button">Test Drive Mad</button><button id="dev-reset" type="button">Reset preview</button></div></div></aside><div id="dev-message" role="status" hidden>Surprise! You found the developer preview.</div><footer>SpikyGame — independent project. Games belong to their respective creators.</footer>
 
 <script>
   // ====================== GAMES LIST ======================
@@ -166,6 +179,17 @@
     {"id":"obby-parkour-wonders","title":"Obby: Parkour Wonders","genre":"3D · Parkour · Adventure","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/obby-parkour-wonders","link":"https://playgama.com/game/obby-parkour-wonders"},
     {"id":"car-parking-driving-game","title":"Car Parking Driving Game","genre":"3D · Racing · Simulation","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/car-parking-driving-game","link":"https://playgama.com/game/car-parking-driving-game"},
     {"id":"cars-arena","title":"Cars Arena","genre":"3D · Racing","credit":"Famobi / respective developer","src":"https://play.famobi.com/cars-arena","link":"https://games.famobi.com/cars-arena"},
+    {"id":"slope-spooky","title":"Slope Spooky","genre":"3D · Spooky · Arcade","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/98a603d9b0c74812b3928d104605ddcd/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/slope-spooky/"},
+    {"id":"monster-dash-1","title":"Monster Dash","genre":"Spooky · Platformer","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/04999de1c09c4ec2af0d7f390de7ab03/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/monster-dash-1/"},
+    {"id":"emberless","title":"Emberless","genre":"Adventure · Platformer","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/de445c69e356433b8f6eaef77243754e/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/emberless/"},
+    {"id":"fireboy-and-watergirl-2-light-temple","title":"Fireboy & Watergirl 2","genre":"Adventure · Two player","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/383ad09b92c7446b9113cccc29630517/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/fireboy-and-watergirl-2-light-temple/"},
+    {"id":"fireboy-and-watergirl-7-and-friends","title":"Fireboy & Watergirl 7","genre":"Adventure · Two player","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/d4a3629101574bc39bd8f9d1888ca58e/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/fireboy-and-watergirl-7-and-friends/"},
+    {"id":"fireboy-and-watergirl-1-forest-temple","title":"Fireboy & Watergirl 1","genre":"Adventure · Two player","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/a55c9cc9c21e4fc683c8c6857f3d0c75/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/fireboy-and-watergirl-1-forest-temple/"},
+    {"id":"fireboy-and-watergirl-3-ice-temple","title":"Fireboy & Watergirl 3","genre":"Adventure · Two player","credit":"GameDistribution / respective developer","src":"https://html5.gamedistribution.com/f3a6e1ac0a77412289cbac47658b2b68/?gd_sdk_referrer_url=https%3A%2F%2Fmalmazrooei344-collab.github.io%2Fspikygame%2F","link":"https://gamedistribution.com/games/fireboy-and-watergirl-3-ice-temple/"},
+    {"id":"spiderbubu","title":"Spider-Bubu","genre":"Spooky · Adventure · Platformer","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/spiderbubu","link":"https://playgama.com/game/spiderbubu"},
+    {"id":"prison-twins","title":"Prison Twins","genre":"Adventure · Two player","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/prison-twins","link":"https://playgama.com/game/prison-twins"},
+    {"id":"escape-school-duel","title":"Escape School Duel","genre":"Parkour · Two player","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/escape-school-duel","link":"https://playgama.com/game/escape-school-duel"},
+    {"id":"ghost-pumpkin-battle","title":"Ghost Pumpkin Battle","genre":"Spooky · Two player","credit":"Playgama / respective developer","src":"https://playgama.com/export/game/ghost-pumpkin-battle","link":"https://playgama.com/game/ghost-pumpkin-battle"},
   ];
 
   // ====================== RENDER ======================
@@ -198,12 +222,21 @@
     if(extraIds.has(g.id)){const img2=document.createElement("img");img2.alt="";img2.loading="lazy";img2.src="https://img.cdn.famobi.com/portal/html5games/images/tmp/"+g.id.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("")+"Teaser.jpg";img2.onerror=()=>img2.remove();const bg=btn.querySelector(".bg");if(bg){bg.textContent=g.title;bg.classList.add("text-cover");bg.appendChild(img2);}}
     if(g.cover){const old=btn.querySelector(".bg");if(old){old.textContent=g.title;old.classList.add("text-cover");const pic=document.createElement("img");pic.alt="";pic.loading="lazy";pic.src=g.cover;pic.onerror=()=>pic.remove();old.appendChild(pic);}}
     else if(g.id!=="bitlife"&&btn.querySelector(".bg")&&!extraIds.has(g.id)){const fallback=btn.querySelector(".bg");fallback.classList.add("text-cover");fallback.textContent=g.title;}
+    if(["slope-spooky","monster-dash-1","emberless","fireboy-and-watergirl-2-light-temple","fireboy-and-watergirl-7-and-friends","fireboy-and-watergirl-1-forest-temple","fireboy-and-watergirl-3-ice-temple","spiderbubu","prison-twins","escape-school-duel","ghost-pumpkin-battle"].includes(g.id)){
+      const bg=btn.querySelector(".bg");
+      if(bg){bg.textContent="";bg.classList.add("edition-cover");
+        const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 320 200");svg.setAttribute("aria-hidden","true");
+        const spooky=/Spooky/.test(g.genre), duo=/Two player/.test(g.genre);
+        svg.innerHTML=spooky?'<circle cx="245" cy="48" r="33" fill="#f1cc83"/><path d="M0 160L60 75 115 153 170 91 240 160 320 105V200H0Z" fill="#211f37"/><path d="M0 169Q65 123 126 169T256 169T384 169V200H0Z" fill="#15182b"/><path d="M109 116v-24a24 24 0 0 1 48 0v24l-12-9-12 9-12-9z" fill="#e8dfd3"/><circle cx="125" cy="91" r="3" fill="#282a37"/><circle cx="141" cy="91" r="3" fill="#282a37"/>':duo?'<path d="M0 156H320V200H0Z" fill="#1a2b34"/><path d="M30 140h90v14H30zM200 117h90v14h-90zM122 73h76v14h-76z" fill="#a0aea8"/><circle cx="86" cy="95" r="17" fill="#ffb067"/><rect x="73" y="112" width="26" height="31" rx="8" fill="#ffb067"/><circle cx="240" cy="68" r="17" fill="#6dd7d2"/><rect x="227" y="85" width="26" height="33" rx="8" fill="#6dd7d2"/>':'<circle cx="242" cy="46" r="36" fill="#f4cf89"/><path d="M0 170L95 65 160 143 234 87 320 156V200H0Z" fill="#344d54"/><path d="M30 153h104v14H30zM183 112h97v14h-97z" fill="#a2c1ac"/><path d="M136 106l18-24 18 24-18 25z" fill="#f4a965"/>';
+        bg.appendChild(svg);bg.style.background=spooky?"#65506e":duo?"#2e6264":"#537874";
+      }
+    }
     btn.onclick = () => openGame(g);
     grid.appendChild(btn);
   });
 
   const search=document.getElementById("game-search"),cats=document.getElementById("categories");let category="All",activeGame=null;
-  const categoryNames=["All","3D","Two player","Racing","Parkour","Sports","Adventure","Arcade","Puzzle","Simulation"];
+  const categoryNames=["All","3D","Two player","Spooky","Racing","Parkour","Sports","Adventure","Arcade","Puzzle","Simulation"];
   const threeIds=new Set(["drive","moto","moto-x3m-pool-party","funrace","obby","basket3d","cars-arena","rolling-balls-sea-race","parkour-runner-3d","obby-parkour-wonders","car-parking-driving-game","bus-parking-3d","crowd-run-3d","stair-race-3d","color-tunnel","tower-crash-3d","3d-bowling","3d-free-kick","parking-jam"]);
   function matchesCategory(g){if(category==="All")return true;if(category==="3D")return threeIds.has(g.id)||/3d/i.test(g.genre);if(category==="Parkour")return /parkour|obby|obstacle/i.test(g.title+" "+g.genre);if(category==="Two player")return /two.player|2 players/i.test(g.genre);if(category==="Racing")return /racing|driving/i.test(g.genre);if(category==="Adventure")return /adventure|platform/i.test(g.genre);return g.genre.toLowerCase().includes(category.toLowerCase());}
   function filterGames(){let count=0;const q=search.value.trim().toLowerCase();for(const tile of grid.children){const g=games.find(x=>x.id===tile.dataset.gameId);if(!g)continue;tile.hidden=!(matchesCategory(g)&&(g.title+" "+g.genre).toLowerCase().includes(q));if(!tile.hidden)count++;}document.getElementById("catalog-heading").textContent=(category==="All"?"All games":category)+" · "+count;document.getElementById("empty-games").hidden=count!==0;document.getElementById("featured-area").hidden=category!=="All"||!!q;document.getElementById("catalog-count").textContent=count+" titles";}
@@ -212,9 +245,10 @@
   function selectCategory(name){category=name;for(const b of cats.children)b.setAttribute("aria-pressed",String(b.textContent===name));filterGames();window.scrollTo(0,0);}
   document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>selectCategory(b.dataset.filter));
   function copyTile(id,container,featured=false){const src=Array.from(grid.children).find(t=>t.dataset.gameId===id),g=games.find(x=>x.id===id);if(!src||!g)return;const card=src.cloneNode(true);card.onclick=()=>openGame(g);card.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));if(featured)card.classList.add("spotlight-tile");container.appendChild(card);}
-  ["drive","moto","obby","rolling-balls-sea-race"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
+  ["drive","moto","slope-spooky","fireboy-and-watergirl-7-and-friends"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
   ["cars-arena","rolling-balls-sea-race","parkour-runner-3d","obby-parkour-wonders","car-parking-driving-game","funrace","crowd-run-3d","color-tunnel","stair-race-3d"].forEach(id=>copyTile(id,document.getElementById("three-shelf")));
-  ["rolling-balls-sea-race","ragdoll-soccer","basket-sport-stars","basketstars","soccer-heads","chess-classic","4-in-a-row"].forEach(id=>copyTile(id,document.getElementById("two-shelf")));
+  ["slope-spooky","monster-dash-1","spiderbubu","ghost-pumpkin-battle"].forEach(id=>copyTile(id,document.getElementById("spooky-shelf")));
+  ["fireboy-and-watergirl-1-forest-temple","fireboy-and-watergirl-2-light-temple","fireboy-and-watergirl-3-ice-temple","fireboy-and-watergirl-7-and-friends","prison-twins","escape-school-duel","ghost-pumpkin-battle","rolling-balls-sea-race","ragdoll-soccer","basket-sport-stars","basketstars","soccer-heads","chess-classic","4-in-a-row"].forEach(id=>copyTile(id,document.getElementById("two-shelf")));
   document.getElementById("reload-game").onclick=()=>{if(activeGame)frame.src=activeGame.src};
   filterGames();
   function openGame(g) {
@@ -259,7 +293,7 @@
   document.getElementById("dev-size").onclick=()=>document.body.classList.toggle("dev-large");
   document.getElementById("dev-preview").onclick=()=>{clearTimeout(devTimer);devMsg.hidden=false;devTimer=setTimeout(()=>devMsg.hidden=true,3500)};
   document.getElementById("dev-drive").onclick=()=>{devPanel.hidden=true;const g=games.find(x=>x.id==="drive");if(g)openGame(g)};
-  document.getElementById("dev-reset").onclick=()=>{document.body.style.removeProperty("--accent");document.body.classList.remove("dev-large");document.getElementById("dev-accent").value="#8c73ff";devMsg.hidden=true};
+  document.getElementById("dev-reset").onclick=()=>{document.body.style.removeProperty("--accent");document.body.classList.remove("dev-large");document.getElementById("dev-accent").value="#f4a261";devMsg.hidden=true};
 </script>
 </body>
 </html>
