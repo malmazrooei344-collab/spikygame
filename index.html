@@ -216,13 +216,7 @@
     { id: "dr1v3n-wild", title: "DR1V3N WILD", genre: "3D · Racing", credit: "Frank Force / js13kGames", src: "https://play.js13kgames.com/dr1v3n-wild/", cover: "https://raw.githubusercontent.com/KilledByAPixel/Drive13K/main/screenshot.png" },
     { id: "ghosted", title: "Ghosted", genre: "Spooky · Adventure", credit: "Jani Nykänen / js13kGames", src: "https://play.js13kgames.com/ghosted/" },
     { id: "the-curse-of-13-cats", title: "The Curse of 13 Cats", genre: "Spooky · Strategy", credit: "Kamil Żurek / js13kGames", src: "https://play.js13kgames.com/the-curse-of-13-cats/" },
-    { id: "open-golf", title: "Open Golf", genre: "3D · Sports", src: "https://mgerdes.github.io/minigolf.html", credit: "Michael Gerdes" },
     { id: "pmndrs-racing", title: "Racing Game", genre: "3D · Racing", src: "https://racing.pmnd.rs/", credit: "Poimandres", cover: "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp" },
-    { id: "astray", title: "Astray", genre: "3D · Adventure", src: "https://wwwtyro.github.io/Astray/", credit: "wwwtyro" },
-    { id: "co-op-platformer", title: "Platformer Co-op", genre: "Adventure · Two player", src: "https://r4nd3l.github.io/Platformer/", credit: "r4nd3l" },
-    { id: "splat-paddlers", title: "Splat Paddlers", genre: "Sports · Two player", credit: "js13kGames", src: "https://play.js13kgames.com/splat-paddlers/" },
-    { id: "coup-ahoo", title: "Coup Ahoo", genre: "Adventure · Strategy", credit: "Antti Haavikko / js13kGames", src: "https://play.js13kgames.com/coup-ahoo/" },
-    { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/" },
 
     // Rhythm + Fan FNAF
     { id: "cuphead-fan", title: "Cuphead: Cupooie (Fan Game)", genre: "Arcade · Action", src: "https://scratch.mit.edu/projects/1089180982/embed", credit: "CatMaster165 / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/1089180982_480x360.png", note: "Independent Cuphead-inspired boss battle, not the original commercial game." },
@@ -377,10 +371,10 @@
     container.appendChild(makeTile(g));
   }
 
-  ["drive", "cuphead-fan", "bendy-fan", "hello-neighbor-fan", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
-  ["bendy-fan", "hello-neighbor-fan", "fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
+  ["drive","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","ghosted","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","ghosted","the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
-  ["drive", "hello-neighbor-fan", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
+  ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
