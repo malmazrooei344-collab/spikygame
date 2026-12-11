@@ -47,6 +47,17 @@
     .game-tile .tile-label small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}
     .player{background:#101412;border:1px solid var(--border);border-radius:10px;overflow:hidden}
     iframe{display:block;width:100%;height:70vh;min-height:380px;max-height:780px;border:0}
+    /* Fullscreen: remove the normal player size limits. */
+    #game-player:fullscreen{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000}
+    #game-player:fullscreen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;max-width:none;border:0}
+    #game-player:-webkit-full-screen{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000}
+    #game-player:-webkit-full-screen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;max-width:none;border:0}
+    #game-player.viewport-fullscreen{position:fixed;inset:0;z-index:9999;width:100%;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000}
+    #game-player.viewport-fullscreen #game-frame{width:100%;height:100%;min-height:0;max-height:none;border:0}
+    body.player-expanded{overflow:hidden}
+    #exit-expanded{display:none;position:absolute;top:8px;right:8px;z-index:2;background:#202a23;color:#fff;border:1px solid #48574c;border-radius:8px;padding:8px 12px;cursor:pointer}
+    #game-player.viewport-fullscreen #exit-expanded{display:block}
+    @media(max-width:700px){#game-frame{min-height:0;height:65vh;height:65dvh}}
     .gamebar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
     .gamebar h1{margin:0;flex:1;font-size:22px}
     .back,.fullscreen-btn{background:#303e35;color:#f3f1e7;border:1px solid #48574c;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
@@ -123,6 +134,7 @@
       </div>
       <div class="player" id="game-player">
         <iframe id="game-frame" title="Game player" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock" allow="fullscreen; gamepad" allowfullscreen></iframe>
+        <button type="button" id="exit-expanded" aria-label="Exit expanded game">Exit full screen</button>
       </div>
       <div class="bar">
         <span id="game-credit"></span>
@@ -277,6 +289,7 @@
   }
 
   function home() {
+    expandedMode(false);
     gameView.hidden = true;
     catalog.hidden = false;
     frame.removeAttribute("src");
@@ -287,13 +300,48 @@
   document.getElementById("nav-home").onclick = home;
   document.getElementById("reload-game").onclick = () => { if (activeGame) frame.src = activeGame.src; };
 
-  document.getElementById("fullscreen-btn").onclick = async () => {
-    const player = document.getElementById("game-player");
+  const player = document.getElementById("game-player");
+  const fullButton = document.getElementById("fullscreen-btn");
+  function nativeFullscreen() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
+  }
+  function updateFullscreenLabel() {
+    fullButton.textContent = nativeFullscreen() || player.classList.contains("viewport-fullscreen")
+      ? "Exit full screen" : "⛶ Full screen";
+  }
+  function expandedMode(on) {
+    player.classList.toggle("viewport-fullscreen", on);
+    document.body.classList.toggle("player-expanded", on);
+    updateFullscreenLabel();
+  }
+  fullButton.onclick = async () => {
+    if (player.classList.contains("viewport-fullscreen")) {
+      expandedMode(false);
+      return;
+    }
+    if (nativeFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+      return;
+    }
+    const request = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (!request) {
+      expandedMode(true);
+      return;
+    }
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (player.requestFullscreen) await player.requestFullscreen();
-    } catch (e) {}
+      await request.call(player);
+    } catch (e) {
+      expandedMode(true);
+    }
+    updateFullscreenLabel();
   };
+  document.getElementById("exit-expanded").onclick = () => expandedMode(false);
+  document.addEventListener("fullscreenchange", updateFullscreenLabel);
+  document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && player.classList.contains("viewport-fullscreen")) expandedMode(false);
+  });
 
   filterGames();
 </script>
