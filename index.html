@@ -218,6 +218,13 @@
     { id: "the-curse-of-13-cats", title: "The Curse of 13 Cats", genre: "Spooky · Strategy", credit: "Kamil Żurek / js13kGames", src: "https://play.js13kgames.com/the-curse-of-13-cats/" },
     { id: "pmndrs-racing", title: "Racing Game", genre: "3D · Racing", src: "https://racing.pmnd.rs/", credit: "Poimandres", cover: "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp" },
 
+    {"id":"monster-tracks","title":"Monster Tracks","genre":"Driving · 3D","src":"https://play.fancade.com/60851784770864E1","credit":"Martin Magni / Fancade","cover":"https://www.fancade.com/images/60851784770864E1.jpg"},
+    {"id":"dino-bros","title":"Dino Bros","genre":"Puzzle · Adventure","src":"https://play.fancade.com/5FFEEA620BE54704","credit":"Martin Magni / Fancade","cover":"https://www.fancade.com/images/5FFEEA620BE54704.jpg"},
+    {"id":"snek-left","title":"Snek Left","genre":"Arcade · Puzzle","src":"https://play.fancade.com/615999797E89CDC8","credit":"Martin Magni / Fancade","cover":"https://www.fancade.com/images/615999797E89CDC8.jpg"},
+    {"id":"flatland","title":"Flatland","genre":"Platformer · Adventure","src":"https://play.fancade.com/5BD5944CAA9BB5E0","credit":"Martin Magni / Fancade","cover":"https://www.fancade.com/images/5BD5944CAA9BB5E0.jpg"},
+    {"id":"roller","title":"Roller","genre":"Puzzle · 3D","src":"https://play.fancade.com/60B4E9C2D6CE8B5C","credit":"Ma El / Martin Magni / Mathias Elgaard / Fancade","cover":"https://www.fancade.com/images/60B4E9C2D6CE8B5C.jpg"},
+    {"id":"hexgl","title":"HexGL","genre":"3D · Racing","src":"https://hexgl.bkcore.com/play/","credit":"Thibaut Despoulain / BKcore","cover":"https://hexgl.bkcore.com/image.png"},
+
     // Rhythm + Fan FNAF
     { id: "cuphead-fan", title: "Cuphead: Cupooie (Fan Game)", genre: "Arcade · Action", src: "https://scratch.mit.edu/projects/1089180982/embed", credit: "CatMaster165 / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/1089180982_480x360.png", note: "Independent Cuphead-inspired boss battle, not the original commercial game." },
     { id: "bendy-fan", title: "Bendy and the Ink Machine 2D (Fan Game)", genre: "Spooky · Adventure", src: "https://scratch.mit.edu/projects/225355863/embed", credit: "Bendy-the-ink-demon / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/225355863_480x360.png", note: "Unofficial 2D fan recreation of Chapter One." },
@@ -238,7 +245,7 @@
   const noteEl = document.getElementById("game-note");
   let activeGame = null;
   let category = "All";
-  const touchFirst = new Set(["drive", "roper", "oddbot"]);
+  const touchFirst = new Set(["drive", "roper", "oddbot", "monster-tracks", "dino-bros", "snek-left", "flatland", "roller"]);
   let catalogScroll = 0;
 
 
@@ -285,6 +292,8 @@
     const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"><defs><radialGradient id="bg"><stop stop-color="'+dark+'"/><stop offset="1" stop-color="#101714"/></radialGradient></defs><rect width="800" height="500" fill="url(#bg)"/><g opacity=".12" stroke="'+light+'">'+Array.from({length:12},(_,i)=>'<path d="M0 '+(i*46)+'H800"/>').join("")+'</g>'+art+'<rect x="0" y="330" width="800" height="170" fill="#101714" fill-opacity=".9"/><text x="400" y="401" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="bold">'+escapeXml(name)+'</text><text x="400" y="454" text-anchor="middle" fill="'+light+'" font-size="23" font-family="Arial,sans-serif">'+escapeXml(g.genre.toUpperCase())+'</text></svg>';
     return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
   }
+  const newArtworkOnly = new Set(["monster-tracks","dino-bros","snek-left","flatland","roller","hexgl"]);
+  const failedArtwork = new Set();
   function makeTile(g) {
     const btn = document.createElement("button");
     btn.className = "game-tile";
@@ -299,7 +308,7 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => { img.onerror = null; img.src = fallback; };
+    img.onerror = () => { img.onerror = null; if (newArtworkOnly.has(g.id)) { failedArtwork.add(g.id); document.querySelectorAll(".game-tile").forEach(tile => { if (tile.dataset.gameId === g.id) tile.hidden = true; }); filterGames(); } else img.src = fallback; };
     img.src = artwork[g.id] || g.cover || fallback;
     art.appendChild(img);
     if (touchFirst.has(g.id)) {
@@ -316,12 +325,13 @@
     label.appendChild(genre);
     btn.append(art,label);
     btn.onclick = () => openGame(g);
+    btn.hidden = failedArtwork.has(g.id);
     return btn;
   }
   games.forEach(g => grid.appendChild(makeTile(g)));
 
   const cats = document.getElementById("categories");
-  const categoryNames = ["All", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure"];
+  const categoryNames = ["All", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer"];
   categoryNames.forEach(name => {
     const b = document.createElement("button");
     b.textContent = name;
@@ -352,7 +362,7 @@
     for (const tile of grid.children) {
       const g = games.find(x => x.id === tile.dataset.gameId);
       if (!g) continue;
-      const show = matchesCategory(g) && (g.title + " " + g.genre).toLowerCase().includes(q);
+      const show = !failedArtwork.has(g.id) && matchesCategory(g) && (g.title + " " + g.genre).toLowerCase().includes(q);
       tile.hidden = !show;
       if (show) count++;
     }
@@ -371,10 +381,10 @@
     container.appendChild(makeTile(g));
   }
 
-  ["drive","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","ghosted","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["drive","monster-tracks","dino-bros","hexgl","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","ghosted","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
   ["bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","ghosted","the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
-  ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
+  ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing","monster-tracks","hexgl","roller"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
