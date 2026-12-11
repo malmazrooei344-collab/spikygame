@@ -40,8 +40,9 @@
     .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
     .game-tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s;min-width:0}
     .game-tile:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent)}
-    .game-tile .cover-art,.game-tile .bg{position:relative;width:100%;aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(145deg,#36455e,#24213d);overflow:hidden}
-    .game-tile .cover-art img,.game-tile .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .game-tile .cover-art{position:relative;width:100%;aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(145deg,#2a3a35,#1a221f);overflow:hidden}
+    .game-tile .cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .game-tile .cover-art .emoji-fallback{font-size:42px;z-index:1}
     .game-tile .tile-label{padding:9px 10px;background:#202a23;font-size:13px;font-weight:700;line-height:1.25}
     .game-tile .tile-label small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}
     .player{background:#101412;border:1px solid var(--border);border-radius:10px;overflow:hidden}
@@ -89,7 +90,7 @@
           <div>
             <span class="edition-label">THE ARCADE / V3</span>
             <h1>Explore the arcade.</h1>
-            <p>Direct players + unofficial ports (FNF / FNAF fan versions). BitLife still omitted.</p>
+            <p>Better covers + more free horror / cartoon-style games. Commercial full ports (Cuphead, Bendy, Hello Neighbor) not included.</p>
           </div>
           <span class="edition-mark">SG<span>.</span></span>
         </div>
@@ -97,17 +98,14 @@
         <div class="shelf-head"><h2>Featured</h2></div>
         <div class="shelf" id="spotlight"></div>
 
-        <div class="shelf-head"><h2>3D & Racing</h2><button type="button" data-filter="3D">View all</button></div>
-        <div class="shelf" id="three-shelf"></div>
-
-        <div class="shelf-head"><h2>Rhythm (FNF)</h2><button type="button" data-filter="Rhythm">View all</button></div>
-        <div class="shelf" id="rhythm-shelf"></div>
-
-        <div class="shelf-head"><h2>Spooky / FNAF-style</h2><button type="button" data-filter="Spooky">View all</button></div>
+        <div class="shelf-head"><h2>Spooky / Horror</h2><button type="button" data-filter="Spooky">View all</button></div>
         <div class="shelf" id="spooky-shelf"></div>
 
-        <div class="shelf-head"><h2>Two-player</h2><button type="button" data-filter="Two player">View all</button></div>
-        <div class="shelf" id="two-shelf"></div>
+        <div class="shelf-head"><h2>Rhythm</h2><button type="button" data-filter="Rhythm">View all</button></div>
+        <div class="shelf" id="rhythm-shelf"></div>
+
+        <div class="shelf-head"><h2>3D & Racing</h2><button type="button" data-filter="3D">View all</button></div>
+        <div class="shelf" id="three-shelf"></div>
       </section>
 
       <div class="shelf-head">
@@ -137,31 +135,31 @@
     </section>
   </main>
 
-  <footer>SpikyGame — independent project. Official games belong to their creators. FNAF ports are fan-made and unofficial. No official BitLife browser version included.</footer>
+  <footer>SpikyGame — independent project. Commercial full ports of Cuphead / Bendy / Hello Neighbor are not included (copyright). Fan FNAF ports are marked as unofficial.</footer>
 
 <script>
   const games = [
-    // Original solid ones
-    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving · 3D", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
-    { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
-    { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
-    { id: "dr1v3n-wild", title: "DR1V3N WILD", genre: "3D · Racing", credit: "Frank Force / js13kGames", src: "https://play.js13kgames.com/dr1v3n-wild/", link: "https://js13kgames.com/games/dr1v3n-wild", source: "direct" },
-    { id: "ghosted", title: "Ghosted", genre: "Spooky · Adventure", credit: "Jani Nykänen / js13kGames", src: "https://play.js13kgames.com/ghosted/", link: "https://js13kgames.com/games/ghosted", source: "direct" },
-    { id: "the-curse-of-13-cats", title: "The Curse of 13 Cats", genre: "Spooky · Strategy", credit: "Kamil Żurek / js13kGames", src: "https://play.js13kgames.com/the-curse-of-13-cats/", link: "https://js13kgames.com/games/the-curse-of-13-cats", source: "direct" },
-    { id: "open-golf", title: "Open Golf", genre: "3D · Sports", src: "https://mgerdes.github.io/minigolf.html", credit: "Michael Gerdes", link: "https://github.com/mgerdes/Open-Golf" },
-    { id: "pmndrs-racing", title: "Racing Game", genre: "3D · Racing", src: "https://racing.pmnd.rs/", credit: "Poimandres", link: "https://github.com/pmndrs/racing-game", cover: "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp" },
-    { id: "astray", title: "Astray", genre: "3D · Adventure", src: "https://wwwtyro.github.io/Astray/", credit: "wwwtyro", link: "https://github.com/wwwtyro/Astray" },
-    { id: "co-op-platformer", title: "Platformer Co-op", genre: "Adventure · Two player", src: "https://r4nd3l.github.io/Platformer/", credit: "r4nd3l", link: "https://github.com/r4nd3l/Platformer" },
-    { id: "splat-paddlers", title: "Splat Paddlers", genre: "Sports · Two player", credit: "js13kGames", src: "https://play.js13kgames.com/splat-paddlers/", link: "https://js13kgames.com/games/splat-paddlers", source: "direct" },
-    { id: "coup-ahoo", title: "Coup Ahoo", genre: "Adventure · Strategy", credit: "Antti Haavikko / js13kGames", src: "https://play.js13kgames.com/coup-ahoo/", link: "https://js13kgames.com/games/coup-ahoo", source: "direct" },
-    { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/", link: "https://js13kgames.com/games/the-way-of-the-dodo", source: "direct" },
+    // Core solid games
+    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving · 3D", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", cover: "https://www.fancade.com/press/fancade-drive-mad.png" },
+    { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade" },
+    { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade" },
+    { id: "dr1v3n-wild", title: "DR1V3N WILD", genre: "3D · Racing", credit: "Frank Force / js13kGames", src: "https://play.js13kgames.com/dr1v3n-wild/", cover: "https://raw.githubusercontent.com/KilledByAPixel/Drive13K/main/screenshot.png" },
+    { id: "ghosted", title: "Ghosted", genre: "Spooky · Adventure", credit: "Jani Nykänen / js13kGames", src: "https://play.js13kgames.com/ghosted/" },
+    { id: "the-curse-of-13-cats", title: "The Curse of 13 Cats", genre: "Spooky · Strategy", credit: "Kamil Żurek / js13kGames", src: "https://play.js13kgames.com/the-curse-of-13-cats/" },
+    { id: "open-golf", title: "Open Golf", genre: "3D · Sports", src: "https://mgerdes.github.io/minigolf.html", credit: "Michael Gerdes" },
+    { id: "pmndrs-racing", title: "Racing Game", genre: "3D · Racing", src: "https://racing.pmnd.rs/", credit: "Poimandres", cover: "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp" },
+    { id: "astray", title: "Astray", genre: "3D · Adventure", src: "https://wwwtyro.github.io/Astray/", credit: "wwwtyro" },
+    { id: "co-op-platformer", title: "Platformer Co-op", genre: "Adventure · Two player", src: "https://r4nd3l.github.io/Platformer/", credit: "r4nd3l" },
+    { id: "splat-paddlers", title: "Splat Paddlers", genre: "Sports · Two player", credit: "js13kGames", src: "https://play.js13kgames.com/splat-paddlers/" },
+    { id: "coup-ahoo", title: "Coup Ahoo", genre: "Adventure · Strategy", credit: "Antti Haavikko / js13kGames", src: "https://play.js13kgames.com/coup-ahoo/" },
+    { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/" },
 
-    // Unofficial ports requested
-    { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (original Newgrounds)", link: "https://www.newgrounds.com/portal/view/770371", note: "Official free version on Newgrounds. Some browsers may block iframe — open in new tab if needed." },
-    { id: "fnaf1", title: "FNAF 1 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/1/", credit: "Fan HTML5 port by irv77 — NOT official, not approved by Scott Cawthon", link: "https://irv77.github.io/hd_fnaf/1/", note: "Unofficial fan recreation." },
-    { id: "fnaf2", title: "FNAF 2 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/2/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/2/", note: "Unofficial fan recreation." },
-    { id: "fnaf3", title: "FNAF 3 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/3/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/3/", note: "Unofficial fan recreation." },
-    { id: "fnaf4", title: "FNAF 4 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/4/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/4/", note: "Unofficial fan recreation." },
+    // Rhythm + Fan FNAF
+    { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (free on Newgrounds)", note: "Official free version. Some browsers block the iframe — open the credit link if needed." },
+    { id: "fnaf1", title: "FNAF 1 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/1/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
+    { id: "fnaf2", title: "FNAF 2 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/2/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
+    { id: "fnaf3", title: "FNAF 3 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/3/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
+    { id: "fnaf4", title: "FNAF 4 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/4/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
   ];
 
   const grid = document.getElementById("grid");
@@ -174,11 +172,6 @@
   let activeGame = null;
   let category = "All";
 
-  const covers = {
-    "drive": "https://www.fancade.com/press/fancade-drive-mad.png",
-    "pmndrs-racing": "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp"
-  };
-
   games.forEach(g => {
     const btn = document.createElement("button");
     btn.className = "game-tile";
@@ -186,10 +179,14 @@
     btn.type = "button";
     btn.setAttribute("aria-label", g.title);
 
-    const hasCover = covers[g.id] || g.cover;
+    const coverHtml = g.cover
+      ? `<img src="${g.cover}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid'">`
+      : "";
+
     btn.innerHTML = `
       <div class="cover-art">
-        ${hasCover ? `<img src="${hasCover}" alt="" loading="lazy" onerror="this.remove()">` : `<span style="font-size:32px">${g.emoji || "🎮"}</span>`}
+        ${coverHtml}
+        <span class="emoji-fallback" style="${g.cover ? 'display:none' : ''}">${g.emoji || "🎮"}</span>
       </div>
       <span class="tile-label">${g.title}<small>${g.genre}</small></span>
     `;
@@ -198,7 +195,7 @@
   });
 
   const cats = document.getElementById("categories");
-  const categoryNames = ["All", "3D", "Rhythm", "Spooky", "Two player", "Racing", "Adventure", "Puzzle"];
+  const categoryNames = ["All", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure"];
   categoryNames.forEach(name => {
     const b = document.createElement("button");
     b.textContent = name;
@@ -249,11 +246,10 @@
     container.appendChild(card);
   }
 
-  ["drive", "fnf", "fnaf1", "dr1v3n-wild", "pmndrs-racing", "ghosted"].forEach(id => copyTile(id, document.getElementById("spotlight")));
-  ["drive", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
-  ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
+  ["drive", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
   ["fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
-  ["co-op-platformer", "splat-paddlers"].forEach(id => copyTile(id, document.getElementById("two-shelf")));
+  ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
+  ["drive", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
