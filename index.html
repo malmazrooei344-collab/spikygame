@@ -32,7 +32,28 @@
     [hidden]{display:none!important}
     footer{margin:30px 24px 0 100px;padding:18px 0;border-top:1px solid #34353b;color:#aaa;font-size:12px}
     @media(max-width:700px){.navrail{display:none}main{margin-left:0;padding:15px}.arcade-grid{grid-template-columns:repeat(2,1fr)}}
-  </style>
+  
+:root{--accent:#b7f76b}
+body{background:#0d1017;color:#f5f6fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#10141eee;padding:20px 32px;letter-spacing:-1px;border-color:#262d3d;backdrop-filter:blur(16px)}
+header b{color:var(--accent)}main{max-width:1350px;margin:0 auto;padding:32px}.navrail{display:none}
+.hero{position:relative;overflow:hidden;padding:48px;border:1px solid #39425b;border-radius:24px;background:radial-gradient(ellipse at 95% 30%,#51417c 0,transparent 55%),linear-gradient(110deg,#202b35,#171b2d);margin-bottom:28px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b7f76b;font-weight:800}.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.06;letter-spacing:-2px;margin:20px 0}.hero em{font-style:normal;color:#b7f76b}.hero p{max-width:450px;color:#c2cad9;line-height:1.7}.hero-art{position:absolute;right:7%;top:5%;font-size:250px;color:#b7f76b;transform:rotate(15deg);opacity:.8;pointer-events:none}
+button,input,select{font:inherit}button{cursor:pointer}.primary{background:#b7f76b;color:#15200d;border:0;border-radius:12px;padding:14px 22px;font-weight:800;margin-top:12px}
+.tools{display:flex;align-items:end;gap:16px}.tools label{display:grid;gap:8px;font-size:12px;color:#bac3d4}.search-label{flex:1}input,select{background:#181f2c;color:#fff;border:1px solid #394257;border-radius:10px;padding:13px;width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.tabs button{background:#181f2c;border:1px solid #394257;color:#c2cad9;padding:10px 16px;border-radius:24px}.tabs button[aria-pressed=true]{background:#b7f76b;color:#15200d;border-color:#b7f76b}
+.sectionheading{font-size:22px}#count{color:#a6b2c7;font-size:13px;margin-left:8px}.arcade-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.card{position:relative;min-width:0}.game-tile{width:100%;aspect-ratio:4/3;text-align:left;border:1px solid #394257;border-radius:18px}.game-tile .bg{background:radial-gradient(circle at 70% 15%,hsl(var(--hue) 45% 35%),#19202f);font-size:58px;padding-bottom:25px}.tile-label{padding:35px 16px 14px;background:linear-gradient(transparent,#111724)}.tile-label small{color:#c2cad9;font-size:12px}.favorite{position:absolute;right:10px;top:10px;width:34px;height:34px;border:1px solid #ffffff40;border-radius:50%;background:#121825dd;color:#fff;font-size:19px}.favorite[aria-pressed=true]{color:#b7f76b}
+:focus-visible{outline:3px solid #b7f76b;outline-offset:4px}.gamebar{flex-wrap:wrap}.gamebar h1{font-size:24px}.player:fullscreen{width:100%;height:100%;border:0}.player:fullscreen iframe{height:100%;max-height:none}.note{color:#b9c3d5;line-height:1.6}footer{max-width:1286px;margin:40px auto 0;padding:22px;color:#a8b2c6}
+@media(max-width:800px){.hero-art{font-size:180px;right:-35px;opacity:.2}.hero{padding:28px}.hero p,.hero h1{position:relative;z-index:1}}
+@media(max-width:600px){main{padding:16px}.tools{flex-wrap:wrap}.search-label{flex-basis:100%}.tools label:not(.search-label){flex:1}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-tile .bg{font-size:42px}.tile-label{font-size:14px}.hero{padding:24px}header{padding:18px 20px}iframe{min-height:300px}.gamebar h1{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.game-tile{padding:0}
+.tile-art{position:absolute;inset:0 0 42px;display:grid;place-items:center;background:radial-gradient(circle at 70% 15%,hsl(var(--hue) 45% 25%),#111724);overflow:hidden}
+.game-art{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.art-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:24px;font-weight:900;line-height:1.1;color:#eef4ff}
+.tile-label{background:linear-gradient(transparent,#111724 32%);padding-top:20px;pointer-events:none}
+</style>
 </head>
 <body>
   <header>spiky<b>game</b></header>
@@ -40,7 +61,10 @@
 
   <main>
     <section id="catalog">
-      <h2 class="sectionheading">Featured Games</h2>
+      <div class="hero"><span class="eyebrow">YOUR NEXT HIGH SCORE STARTS HERE</span><h1>Small breaks.<br><em>Big adventures.</em></h1><p>Pick a favorite, discover something new, and make your next break a little more playful.</p><button class="primary" id="random-game">Surprise me ↗</button><span class="hero-art" aria-hidden="true">✦</span></div>
+<div class="tools"><label class="search-label">Find your next game<input id="search" type="search" placeholder="Search games…" autocomplete="off"></label><label>Genre<select id="genre"><option value="">All genres</option></select></label><label>Sort<select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></label></div>
+<div class="tabs" role="group" aria-label="Game collection"><button data-view="all" aria-pressed="true">All games</button><button data-view="favorites" aria-pressed="false">♥ Favorites</button><button data-view="recent" aria-pressed="false">Recently played</button></div>
+<h2 class="sectionheading">Your arcade <span id="count" aria-live="polite"></span></h2><p id="empty" hidden>No games here yet. Try another search, or save a favorite with the heart button.</p>
       <div class="arcade-grid" id="grid"></div>
     </section>
 
@@ -57,7 +81,7 @@
         <button class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
         <a id="game-link" href="#" target="_blank" rel="noopener">Open original</a>
       </div>
-      <p class="note" id="game-note" hidden></p>
+      <p class="note" id="game-note" hidden></p><p class="note">Game not loading? Some creators limit embedded play. Use Open original to visit the game provider.</p>
     </section>
   </main>
 
@@ -65,26 +89,27 @@
 
 <script>
   // ====================== GAMES LIST ======================
-  // Add more games here easily. Keep src working.
+  // Add games with a verified image URL and playable src. Artwork remains hosted by its source.
+  // Classic-game cover images identify the title; embedded versions may look different.
   const games = [
     // Fancade (limited)
-    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
-    { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
-    { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
+    { id: "drive", title: "Drive Mad", image: "https://www.fancade.com/images/5F084A0BCE06B710.jpg", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
+    { id: "roper", title: "Roper", image: "https://www.fancade.com/images/5EA3060C267794F9.jpg", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
+    { id: "oddbot", title: "Odd Bot", image: "https://www.fancade.com/images/5D01F70D3373F2DD.jpg", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
 
     // Other companies / sources
-    { id: "bitlife", title: "BitLife", emoji: "👶", genre: "Life Sim", src: "https://sciencemathedu.github.io/bitlife/", credit: "Unofficial web version", link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife", note: "Unofficial browser version of BitLife" },
-    { id: "snake", title: "Snake", emoji: "🐍", genre: "Arcade", src: "https://gamezipper.com/snake/", credit: "GameZipper", link: "https://gamezipper.com/snake/" },
-    { id: "2048", title: "2048", emoji: "🔢", genre: "Puzzle", src: "https://gamezipper.com/2048/", credit: "GameZipper", link: "https://gamezipper.com/2048/" },
-    { id: "tetris", title: "Tetris", emoji: "🧱", genre: "Puzzle", src: "https://gamezipper.com/tetris/", credit: "GameZipper", link: "https://gamezipper.com/tetris/" },
-    { id: "slope", title: "Slope", emoji: "⛷️", genre: "Endless", src: "https://gamezipper.com/slope/", credit: "GameZipper", link: "https://gamezipper.com/slope/" },
-    { id: "flappy", title: "Flappy Bird", emoji: "🐦", genre: "Arcade", src: "https://gamezipper.com/flappy-wings/", credit: "GameZipper", link: "https://gamezipper.com/flappy-wings/" },
-    { id: "breakout", title: "Breakout", emoji: "🏓", genre: "Arcade", src: "https://gamezipper.com/breakout/", credit: "GameZipper", link: "https://gamezipper.com/breakout/" },
-    { id: "minesweeper", title: "Minesweeper", emoji: "💣", genre: "Puzzle", src: "https://gamezipper.com/minesweeper/", credit: "GameZipper", link: "https://gamezipper.com/minesweeper/" },
-    { id: "pacman", title: "Pac-Man", emoji: "👻", genre: "Arcade", src: "https://gamezipper.com/pacman/", credit: "GameZipper", link: "https://gamezipper.com/pacman/" },
-    { id: "pong", title: "Pong", emoji: "🎾", genre: "Classic", src: "https://gamezipper.com/pong/", credit: "GameZipper", link: "https://gamezipper.com/pong/" },
-    { id: "sudoku", title: "Sudoku", emoji: "9️⃣", genre: "Puzzle", src: "https://gamezipper.com/sudoku/", credit: "GameZipper", link: "https://gamezipper.com/sudoku/" },
-    { id: "chess", title: "Chess", emoji: "♟️", genre: "Strategy", src: "https://gamezipper.com/chess/", credit: "GameZipper", link: "https://gamezipper.com/chess/" },
+    { id: "bitlife", title: "BitLife", image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/48/3f/32/483f321a-1247-f321-e9d6-16cf60da642a/Placeholder.mill/1024x1024wd.png", genre: "Life Sim", src: "https://sciencemathedu.github.io/bitlife/", credit: "Unofficial web version", link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife", note: "Unofficial browser version of BitLife" },
+    { id: "snake", title: "Snake", image: "https://snake.game/assets/og-image.png", genre: "Arcade", src: "https://gamezipper.com/snake/", credit: "GameZipper", link: "https://gamezipper.com/snake/" },
+    { id: "2048", title: "2048", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,width=600,height=450,fit=contain,f=auto/cb8c967c-4a78-4ffa-8506-cbac69746f4f/2048-logo.png", genre: "Puzzle", src: "https://gamezipper.com/2048/", credit: "GameZipper", link: "https://gamezipper.com/2048/" },
+    { id: "tetris", title: "Tetris", image: "https://imgjapan.com/wp-content/uploads/2020/11/tetris.jpg", genre: "Puzzle", src: "https://gamezipper.com/tetris/", credit: "GameZipper", link: "https://gamezipper.com/tetris/" },
+    { id: "slope", title: "Slope", image: "https://www.slope-2.net/wp-content/uploads/thumbs/custom/S/slope.webp", genre: "Endless", src: "https://gamezipper.com/slope/", credit: "GameZipper", link: "https://gamezipper.com/slope/" },
+    { id: "flappy", title: "Flappy Bird", image: "https://love2dev.com/img/flappy-bird-hero-1240x1240.png", genre: "Arcade", src: "https://gamezipper.com/flappy-wings/", credit: "GameZipper", link: "https://gamezipper.com/flappy-wings/" },
+    { id: "breakout", title: "Breakout", image: "https://www.atari.com.au/images/tile-breakout.jpg", genre: "Arcade", src: "https://gamezipper.com/breakout/", credit: "GameZipper", link: "https://gamezipper.com/breakout/" },
+    { id: "minesweeper", title: "Minesweeper", image: "https://tabatu.com/thumbnails/minesweeper.jpg", genre: "Puzzle", src: "https://gamezipper.com/minesweeper/", credit: "GameZipper", link: "https://gamezipper.com/minesweeper/" },
+    { id: "pacman", title: "Pac-Man", image: "https://us-east-1-bandai.graphassets.com/AXzioIclSWilEjFtsMJPwz/BA13ReRbSXSZF0fmKGwW", genre: "Arcade", src: "https://gamezipper.com/pacman/", credit: "GameZipper", link: "https://gamezipper.com/pacman/" },
+    { id: "pong", title: "Pong", image: "https://bitvint.com/cdn/shop/files/Pong_Arcade_Classic_Atari_1972_Original_Game.jpg?v=1736891186&width=1732", genre: "Classic", src: "https://gamezipper.com/pong/", credit: "GameZipper", link: "https://gamezipper.com/pong/" },
+    { id: "sudoku", title: "Sudoku", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,width=600,height=450,fit=contain,f=auto/fde33f9b7a0e003608c30f07e47bb4a4/sudoku-logo.png", genre: "Puzzle", src: "https://gamezipper.com/sudoku/", credit: "GameZipper", link: "https://gamezipper.com/sudoku/" },
+    { id: "chess", title: "Chess", image: "https://images.crazygames.com/games/2-player-chess/cover-1617907313379.png?auto=format%2Ccompress&fit=crop&h=450&w=600", genre: "Strategy", src: "https://gamezipper.com/chess/", credit: "GameZipper", link: "https://gamezipper.com/chess/" },
   ];
 
   // ====================== RENDER ======================
@@ -97,18 +122,64 @@
   const linkEl = document.getElementById("game-link");
   const noteEl = document.getElementById("game-note");
 
-  games.forEach(g => {
-    const btn = document.createElement("button");
-    btn.className = "game-tile";
-    btn.innerHTML = `
-      <div class="bg">${g.emoji}</div>
-      <span class="tile-label">${g.title}<small>${g.genre}</small></span>
-    `;
-    btn.onclick = () => openGame(g);
-    grid.appendChild(btn);
+
+  const readSaved = key => {
+    try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value.filter(id => games.some(g => g.id === id)) : []; }
+    catch { return []; }
+  };
+  let favorites = new Set(readSaved("spiky-favorites"));
+  let recent = [...new Set(readSaved("spiky-recent"))];
+  let collection = "all";
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const search = document.getElementById("search");
+  const genre = document.getElementById("genre");
+  const sort = document.getElementById("sort");
+  [...new Set(games.map(g => g.genre))].sort().forEach(value => {
+    const option = document.createElement("option"); option.value = value; option.textContent = value; genre.appendChild(option);
   });
+  function renderGames() {
+    let shown = collection === "recent" ? recent.map(id => games.find(g => g.id === id)) : games.slice();
+    shown = shown.filter(g => (collection !== "favorites" || favorites.has(g.id)) && (!genre.value || g.genre === genre.value) && (g.title + " " + g.genre).toLowerCase().includes(search.value.trim().toLowerCase()));
+    if (sort.value === "az") shown.sort((a,b) => a.title.localeCompare(b.title));
+    grid.replaceChildren();
+    shown.forEach(g => {
+      const card = document.createElement("div"); card.className = "card";
+      const btn = document.createElement("button"); btn.className = "game-tile"; btn.style.setProperty("--hue", String(190 + games.indexOf(g) * 27));
+      const art = document.createElement("span"); art.className = "tile-art";
+      const fallback = document.createElement("span"); fallback.className = "art-fallback";
+      fallback.textContent = g.title; fallback.setAttribute("aria-hidden", "true");
+      const image = document.createElement("img"); image.className = "game-art";
+      image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+      image.referrerPolicy = "no-referrer";
+      image.onload = () => { fallback.hidden = true; };
+      image.onerror = () => { image.hidden = true; fallback.hidden = false; };
+      image.src = g.image;
+      art.append(fallback, image);
+      const label = document.createElement("span"); label.className = "tile-label"; label.textContent = g.title;
+      const genreLabel = document.createElement("small"); genreLabel.textContent = g.genre; label.appendChild(genreLabel);
+      btn.append(art, label);
+      btn.setAttribute("aria-label", "Play " + g.title); btn.onclick = () => openGame(g);
+      const favorite = document.createElement("button"); favorite.className = "favorite"; favorite.textContent = favorites.has(g.id) ? "♥" : "♡";
+      favorite.setAttribute("aria-label", "Favorite " + g.title); favorite.setAttribute("aria-pressed", String(favorites.has(g.id)));
+      favorite.onclick = () => { favorites.has(g.id) ? favorites.delete(g.id) : favorites.add(g.id); save("spiky-favorites", [...favorites]); renderGames(); const replacement = [...grid.querySelectorAll(".favorite")].find(b => b.getAttribute("aria-label") === "Favorite " + g.title); (replacement || document.querySelector('[data-view="favorites"]')).focus(); };
+      card.append(btn, favorite); grid.appendChild(card);
+    });
+    document.getElementById("count").textContent = shown.length + (shown.length === 1 ? " game" : " games");
+    document.getElementById("empty").hidden = shown.length > 0;
+  }
+  search.addEventListener("input", renderGames); genre.onchange = renderGames; sort.onchange = renderGames;
+  document.querySelectorAll("[data-view]").forEach(button => button.onclick = () => {
+    collection = button.dataset.view;
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    renderGames();
+  });
+  document.getElementById("random-game").onclick = () => openGame(games[Math.floor(Math.random() * games.length)]);
+  renderGames();
 
   function openGame(g) {
+    recent = [g.id, ...recent.filter(id => id !== g.id)].slice(0, 15);
+    save("spiky-recent", recent);
+    frame.title = g.title + " game";
     catalog.hidden = true;
     gameView.hidden = false;
     titleEl.textContent = g.title;
@@ -117,6 +188,7 @@
     noteEl.textContent = g.note || "";
     noteEl.hidden = !g.note;
     frame.src = g.src;
+    document.getElementById("back-home").focus();
     window.scrollTo(0, 0);
   }
 
@@ -124,6 +196,8 @@
     gameView.hidden = true;
     catalog.hidden = false;
     frame.removeAttribute("src");
+    renderGames();
+    search.focus();
     window.scrollTo(0, 0);
   }
 
@@ -136,7 +210,8 @@
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (player.requestFullscreen) await player.requestFullscreen();
       else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
-    } catch(e) {}
+      else throw new Error("Fullscreen unavailable");
+    } catch(e) { noteEl.textContent = "Full screen is unavailable here. Try Open original to play in a separate tab."; noteEl.hidden = false; }
   };
 </script>
 </body>
