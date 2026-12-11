@@ -80,6 +80,29 @@
     .edition-cover{position:absolute;inset:0}.edition-cover svg{width:100%;height:100%;object-fit:cover}.edition-cover+.tile-label{font-size:15px!important}
     .player{background:#101412;border-color:#39473c}.fullscreen-btn,.back{background:#303e35;border-color:#48574c;color:#f3f1e7}.dev-panel{background:#262f29;border-color:#48574c}footer{border-color:#39473c}
     @media(max-width:700px){header{height:62px}#categories{top:62px}.feature-intro{padding:15px}.edition-mark{letter-spacing:-2px}}
+  
+    /* Compact, consistent thumbnail sizing across every game collection. */
+    .feature-intro{padding:16px 20px;margin-bottom:12px}
+    .feature-intro h1{font-size:clamp(23px,3vw,33px)}
+    .edition-mark{font-size:clamp(28px,4vw,52px)}
+    .featured-heading{margin:14px 0 10px}
+    #catalog .spotlight,#catalog .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:10px;max-width:none;align-items:start}
+    #catalog .spotlight{margin-bottom:20px}
+    #catalog .spotlight .game-tile{grid-row:auto;grid-column:auto}
+    #catalog .shelf{grid-auto-columns:clamp(145px,14vw,180px);align-items:start}
+    #catalog .game-tile{display:flex;flex-direction:column;width:100%;height:auto;aspect-ratio:auto;min-width:0;min-height:0;padding:0;text-align:left;overflow:hidden}
+    #catalog .game-tile .cover-art,#catalog .game-tile .bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;flex:none;overflow:hidden;display:grid;place-items:center;padding:0}
+    #catalog .game-tile .cover-art img,#catalog .game-tile .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#19211d}
+    #catalog .game-tile .edition-cover svg{display:block;width:100%;height:100%;object-fit:contain}
+    #catalog .game-tile .cover-name,#catalog .game-tile .text-cover{font-size:clamp(13px,1.6vw,18px);padding:8px;text-align:center;overflow-wrap:anywhere}
+    #catalog .game-tile .cover-art:has(img) .cover-name{visibility:hidden}
+    #catalog .game-tile .text-cover:has(img){font-size:0}
+    #catalog .game-tile .tile-label{position:relative;inset:auto;display:block;flex:none;width:100%;min-height:51px;padding:8px 9px;background:#202a23;color:#f2f1e8;font-size:13px!important;font-weight:700;line-height:1.25;text-align:left}
+    #catalog .game-tile .tile-label small{display:block;font-size:10px!important;line-height:1.2;margin-top:4px;color:#b7c6b8;font-weight:400}
+    #catalog .game-tile:hover{transform:translateY(-1px)}
+    body.dev-large #catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+    @media(max-width:700px){#catalog .spotlight,#catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}#catalog .shelf{grid-auto-columns:145px}.feature-intro{padding:12px 15px}.shelf-head h2{font-size:18px}}
+    @media(min-width:1100px){#catalog .spotlight,#catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
   </style>
 </head>
 <body>
@@ -88,7 +111,7 @@
 
   <main>
     <section id="catalog">
-      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="feature-intro"><div><span class="edition-label">THE ARCADE / V3</span><h1>Explore the arcade.</h1><p>Race, explore and play together.</p></div><span class="edition-mark">SG<span>.</span></span></div><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>Spooky adventures</h2><button type="button" data-filter="Spooky">View all</button></div><div class="shelf" id="spooky-shelf"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
+      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="feature-intro"><div><span class="edition-label">THE ARCADE / V3</span><h1>Explore the arcade.</h1><p>Race, explore and play together.</p></div><span class="edition-mark">SG<span>.</span></span></div><div class="shelf-head featured-heading"><h2>Featured games</h2></div><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div><div class="shelf-head"><h2>Spooky adventures</h2><button type="button" data-filter="Spooky">View all</button></div><div class="shelf" id="spooky-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
       <div class="arcade-grid" id="grid"></div>
     </section>
 
@@ -245,7 +268,7 @@
   function selectCategory(name){category=name;for(const b of cats.children)b.setAttribute("aria-pressed",String(b.textContent===name));filterGames();window.scrollTo(0,0);}
   document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>selectCategory(b.dataset.filter));
   function copyTile(id,container,featured=false){const src=Array.from(grid.children).find(t=>t.dataset.gameId===id),g=games.find(x=>x.id===id);if(!src||!g)return;const card=src.cloneNode(true);card.onclick=()=>openGame(g);card.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));if(featured)card.classList.add("spotlight-tile");container.appendChild(card);}
-  ["drive","moto","slope-spooky","fireboy-and-watergirl-7-and-friends"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
+  ["drive","moto","obby","rolling-balls-sea-race","cars-arena","basketstars"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
   ["cars-arena","rolling-balls-sea-race","parkour-runner-3d","obby-parkour-wonders","car-parking-driving-game","funrace","crowd-run-3d","color-tunnel","stair-race-3d"].forEach(id=>copyTile(id,document.getElementById("three-shelf")));
   ["slope-spooky","monster-dash-1","spiderbubu","ghost-pumpkin-battle"].forEach(id=>copyTile(id,document.getElementById("spooky-shelf")));
   ["fireboy-and-watergirl-1-forest-temple","fireboy-and-watergirl-2-light-temple","fireboy-and-watergirl-3-ice-temple","fireboy-and-watergirl-7-and-friends","prison-twins","escape-school-duel","ghost-pumpkin-battle","rolling-balls-sea-race","ragdoll-soccer","basket-sport-stars","basketstars","soccer-heads","chess-classic","4-in-a-row"].forEach(id=>copyTile(id,document.getElementById("two-shelf")));
