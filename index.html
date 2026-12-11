@@ -40,6 +40,14 @@
     .game-tile:has(.cover-art img) .tile-label{padding-top:22px;font-size:15px;background:linear-gradient(transparent,#10111bd9)}
     .navrail button{display:flex;flex-direction:column;align-items:center;gap:6px}
     .navrail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+  
+    .cover-art img{object-position:center}
+    .game-tile:has(.cover-art) .tile-label{padding:22px 10px 9px}
+    .game-tile:has(.cover-art) .cover-name{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+    .game-tile:has(.cover-art):not(:has(img)) .cover-name{padding-bottom:36px}
+    .game-tile:has(.cover-art):not(:has(img)) .tile-label{font-size:0;background:none}
+    .game-tile:has(.cover-art):not(:has(img)) .tile-label small{font-size:11px}
+    .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));max-width:1250px}
   </style>
 </head>
 <body>
@@ -105,7 +113,7 @@
   const linkEl = document.getElementById("game-link");
   const noteEl = document.getElementById("game-note");
 
-  const covers = {"drive":"https://www.fancade.com/press/fancade-drive-mad.png","roper":"https://doodlejump-2.io/data/image/game/roper/roper.png","oddbot":"https://imgk.gombis.com/i/odd-bot-fancade/20230314053526/8c6b31423171baa5b4777a87aed836fe.png?fit=crop&format=jpg&height=630&metadata=none&quality=90&width=1200"};
+  const covers = {"2048":"https://gamezipper.com/thumbs/2048.jpg","drive":"https://www.fancade.com/press/fancade-drive-mad.png","roper":"https://doodlejump-2.io/data/image/game/roper/roper.png","oddbot":"https://imgk.gombis.com/i/odd-bot-fancade/20230314053526/8c6b31423171baa5b4777a87aed836fe.png?fit=crop&format=jpg&height=630&metadata=none&quality=90&width=1200","snake":"https://gamezipper.com/thumbs/snake.jpg","tetris":"https://gamezipper.com/thumbs/tetris.jpg","slope":"https://gamezipper.com/thumbs/slope.jpg","flappy":"https://gamezipper.com/thumbs/flappy-wings.jpg","breakout":"https://gamezipper.com/thumbs/breakout.jpg","minesweeper":"https://gamezipper.com/thumbs/minesweeper.jpg","pacman":"https://gamezipper.com/thumbs/pacman.jpg","pong":"https://gamezipper.com/thumbs/pong.jpg","sudoku":"https://gamezipper.com/thumbs/sudoku.jpg","chess":"https://gamezipper.com/thumbs/chess.jpg"};
   const cardColors = {"2048":"#87602e","snake":"#27653d","tetris":"#454c90","slope":"#236350","flappy":"#397ea1","breakout":"#904d38","minesweeper":"#4d586b","pacman":"#414783","pong":"#3c5557","sudoku":"#56608b","chess":"#665144"};
   games.forEach(g => {
     const btn = document.createElement("button");
