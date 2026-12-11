@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>SpikyGame | Browser Games</title>
   <style>
     *{box-sizing:border-box}
@@ -19,7 +19,7 @@
     header{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:var(--header);border-bottom:1px solid var(--border)}
     header b{color:var(--accent)}
     .search-wrap{display:flex;align-items:center;gap:8px;background:#262e29;border:1px solid #3e4b40;border-radius:10px;padding:8px 12px;width:min(380px,50vw);color:#bfc1d0}
-    .search-wrap input{width:100%;background:none;border:0;outline:none;color:#fff;font:14px inherit}
+    .search-wrap input{width:100%;background:none;border:0;outline:none;color:#fff;font:inherit;font-size:16px;min-width:0}
     .navrail{position:fixed;left:0;top:64px;bottom:0;width:72px;background:#1a201d;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:16px 6px;z-index:15}
     .navrail button{background:#303e35;color:#f1c69e;border:0;border-radius:10px;padding:12px 6px;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
     .navrail svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -73,6 +73,59 @@
       .arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
       .shelf{grid-auto-columns:140px}
       footer{margin-left:12px}
+    }
+
+    /* Responsive layout and touch-friendly player */
+    html{max-width:100%;overflow-x:hidden;scroll-padding-top:124px}
+    main,#catalog,#game-view,.feature-intro>div,.search-wrap{min-width:0}
+    .game-tile{color:var(--text);padding:0;text-align:left;font:inherit;touch-action:manipulation}
+    .game-tile .tile-label{width:100%;flex:1;overflow-wrap:anywhere}
+    button{touch-action:manipulation}
+    .shelf{overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+    .shelf .game-tile{scroll-snap-align:start}
+    .touch-badge{position:absolute;top:5px;left:5px;z-index:3;background:#17251e;color:#e9f5e9;border:1px solid #6b8572;border-radius:5px;font-size:10px;font-weight:700;padding:3px 5px;pointer-events:none}
+    #mobile-hint{display:none;color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 12px}
+    #game-player{position:relative}
+    #game-player:fullscreen{display:flex;flex-direction:column}
+    #game-player:fullscreen #game-frame{flex:1 1 0;min-height:0;height:0}
+    #game-player:-webkit-full-screen{display:flex;flex-direction:column}
+    #game-player:-webkit-full-screen #game-frame{flex:1 1 0;min-height:0;height:0}
+    #game-player.viewport-fullscreen{position:fixed;inset:auto;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-width,100%);height:var(--visual-height,100dvh);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+    #game-player.viewport-fullscreen #game-frame{flex:1 1 0;min-height:0;height:0}
+    #exit-expanded{position:static;order:-1;flex:0 0 auto;align-self:flex-end;margin:4px 8px;min-height:38px;font-size:13px}
+    #game-player:fullscreen #exit-expanded{display:block}
+    #game-player:-webkit-full-screen #exit-expanded{display:block}
+    @media(hover:none){.game-tile:hover{transform:none;box-shadow:none}.game-tile:active{box-shadow:inset 0 0 0 2px var(--accent)}}
+    @media(max-width:900px) and (pointer:coarse),(max-width:700px){
+      .navrail{display:none}
+      header{height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));gap:10px}
+      header>span{white-space:nowrap;font-weight:700}
+      .search-wrap{flex:1;max-width:380px;width:auto;min-height:44px;padding:8px 10px}
+      .search-wrap svg{flex-shrink:0}
+      main{margin-left:0;width:100%;padding:10px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+      #categories{top:calc(56px + env(safe-area-inset-top,0px));flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;white-space:nowrap;scrollbar-width:none}
+      #categories button{flex:0 0 auto;min-height:44px}
+      .feature-intro{padding:14px;gap:10px;margin-bottom:12px}
+      .feature-intro h1{font-size:23px}
+      .feature-intro p{font-size:12px;line-height:1.4}
+      .edition-mark{font-size:30px;flex-shrink:0}
+      .shelf-head{margin:16px 0 8px}
+      .shelf-head h2{font-size:17px}
+      .shelf-head button{min-height:44px}
+      .shelf{grid-auto-columns:clamp(132px,42vw,180px);gap:8px}
+      .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(min(140px,45%),1fr));gap:8px}
+      .game-tile .tile-label{font-size:13px;min-height:48px;padding:8px}
+      .gamebar{flex-wrap:wrap;gap:8px}
+      .gamebar h1{font-size:18px;overflow-wrap:anywhere;min-width:0}
+      .back,.fullscreen-btn{min-height:44px;padding:10px 13px}
+      .bar{align-items:flex-start;flex-direction:column}
+      #mobile-hint{display:block}
+      #game-player:not(.viewport-fullscreen):not(:fullscreen) #game-frame{width:100%;height:clamp(250px,52dvh,540px);min-height:0;max-height:none}
+      footer{margin:16px 12px 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+    }
+    @media(max-height:500px) and (orientation:landscape) and (pointer:coarse){
+      #game-player:not(.viewport-fullscreen):not(:fullscreen) #game-frame{height:75dvh;min-height:180px}
+      #exit-expanded{min-height:32px;margin:2px 8px;padding:5px 10px}
     }
   </style>
 </head>
@@ -132,6 +185,7 @@
         <button class="back" id="back-home">← Home</button>
         <h1 id="game-title">Game</h1>
       </div>
+      <p id="mobile-hint" aria-live="polite"></p>
       <div class="player" id="game-player">
         <iframe id="game-frame" title="Game player" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock" allow="fullscreen; gamepad" allowfullscreen></iframe>
         <button type="button" id="exit-expanded" aria-label="Exit expanded game">Exit full screen</button>
@@ -186,6 +240,8 @@
   const noteEl = document.getElementById("game-note");
   let activeGame = null;
   let category = "All";
+  const touchFirst = new Set(["drive", "roper", "oddbot"]);
+  let catalogScroll = 0;
 
   games.forEach(g => {
     const btn = document.createElement("button");
@@ -201,6 +257,7 @@
     btn.innerHTML = `
       <div class="cover-art">
         ${coverHtml}
+        ${touchFirst.has(g.id) ? '<span class="touch-badge">Touch</span>' : ""}
         <span class="emoji-fallback" style="${g.cover ? 'display:none' : ''}">${g.emoji || "🎮"}</span>
       </div>
       <span class="tile-label">${g.title}<small>${g.genre}</small></span>
@@ -210,7 +267,7 @@
   });
 
   const cats = document.getElementById("categories");
-  const categoryNames = ["All", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure"];
+  const categoryNames = ["All", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure"];
   categoryNames.forEach(name => {
     const b = document.createElement("button");
     b.textContent = name;
@@ -226,6 +283,7 @@
 
   function matchesCategory(g) {
     if (category === "All") return true;
+    if (category === "Mobile") return touchFirst.has(g.id);
     if (category === "3D") return /3d/i.test(g.genre);
     if (category === "Two player") return /two.player/i.test(g.genre);
     if (category === "Racing") return /racing|driving/i.test(g.genre);
@@ -277,13 +335,19 @@
 
   function openGame(g) {
     if (!g) return;
+    catalogScroll = window.scrollY;
     activeGame = g;
+    if (document.activeElement) document.activeElement.blur();
     catalog.hidden = true;
     gameView.hidden = false;
     titleEl.textContent = g.title;
     creditEl.textContent = g.credit || "";
     noteEl.textContent = g.note || "";
     noteEl.hidden = !g.note;
+    document.getElementById("mobile-hint").textContent = touchFirst.has(g.id)
+      ? "Touch-friendly game. Use the game’s own touch controls. Full screen and landscape may help."
+      : "This game may need a keyboard or mouse. Try landscape and full screen. Touch controls depend on the game.";
+    frame.title = g.title + " game player";
     frame.src = g.src;
     window.scrollTo(0, 0);
   }
@@ -293,7 +357,8 @@
     gameView.hidden = true;
     catalog.hidden = false;
     frame.removeAttribute("src");
-    window.scrollTo(0, 0);
+    activeGame = null;
+    requestAnimationFrame(() => window.scrollTo(0, catalogScroll));
   }
 
   document.getElementById("back-home").onclick = home;
@@ -309,7 +374,22 @@
     fullButton.textContent = nativeFullscreen() || player.classList.contains("viewport-fullscreen")
       ? "Exit full screen" : "⛶ Full screen";
   }
+  function syncVisualViewport() {
+    const v = window.visualViewport;
+    const root = document.documentElement;
+    root.style.setProperty("--visual-width", (v ? v.width : window.innerWidth) + "px");
+    root.style.setProperty("--visual-height", (v ? v.height : window.innerHeight) + "px");
+    root.style.setProperty("--visual-top", (v ? v.offsetTop : 0) + "px");
+    root.style.setProperty("--visual-left", (v ? v.offsetLeft : 0) + "px");
+  }
+  window.addEventListener("resize", syncVisualViewport);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncVisualViewport);
+    window.visualViewport.addEventListener("scroll", syncVisualViewport);
+  }
+  syncVisualViewport();
   function expandedMode(on) {
+    if (on) syncVisualViewport();
     player.classList.toggle("viewport-fullscreen", on);
     document.body.classList.toggle("player-expanded", on);
     updateFullscreenLabel();
@@ -324,6 +404,10 @@
       if (exit) await exit.call(document);
       return;
     }
+    if (window.matchMedia("(pointer:coarse)").matches) {
+      expandedMode(true);
+      return;
+    }
     const request = player.requestFullscreen || player.webkitRequestFullscreen;
     if (!request) {
       expandedMode(true);
@@ -336,7 +420,12 @@
     }
     updateFullscreenLabel();
   };
-  document.getElementById("exit-expanded").onclick = () => expandedMode(false);
+  document.getElementById("exit-expanded").onclick = async () => {
+    if (nativeFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+    } else expandedMode(false);
+  };
   document.addEventListener("fullscreenchange", updateFullscreenLabel);
   document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
   document.addEventListener("keydown", e => {
