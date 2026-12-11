@@ -131,18 +131,81 @@
     .game-tile .tile-label small{-webkit-text-fill-color:var(--muted)}
     .game-tile .cover-art img{object-fit:contain;background:#101714}
     .game-tile{appearance:none;-webkit-appearance:none;padding:0;text-align:left}
+
+    /* Arcade V4: layout refresh only, existing palette retained. */
+    .brand{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:850;letter-spacing:-1px;flex-shrink:0}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--card);color:var(--accent);border:1px solid var(--border)}
+    .brand-mark svg{width:23px;height:23px}
+    .rail-heading{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);align-self:flex-start;padding:0 10px 9px}
+    .search-wrap{border-radius:12px}
+    .feature-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:center;min-height:230px;border-radius:16px;padding:26px 30px;margin:0 0 24px}
+    .feature-intro h1{font-size:clamp(30px,4.2vw,52px);line-height:1.04;letter-spacing:-1.9px;margin:9px 0}
+    .feature-intro p{font-size:14px;line-height:1.5;max-width:340px}
+    .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+    .hero-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#252019;border:0;border-radius:9px;font:inherit;font-weight:750;min-height:44px;padding:11px 19px;cursor:pointer;margin-top:14px}
+    .hero-art{min-width:0}
+    .hero-art .game-tile{width:100%;border-radius:12px}
+    .hero-art .game-tile .tile-label{display:none}
+    .hero-art .game-tile .cover-art{aspect-ratio:16/10}
+    .shelf-head{margin:25px 0 12px;padding:0 2px}
+    .shelf-head h2{font-size:21px;letter-spacing:-.55px}
+    .shelf-caption,#catalog-count{font-size:12px;color:var(--muted);white-space:nowrap}
+    .shelf{grid-auto-columns:clamp(168px,18vw,218px);gap:12px;padding:3px 2px 14px}
+    .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:13px}
+    .game-tile{border-radius:12px;isolation:isolate;min-height:0}
+    .game-tile .tile-label{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:10px 12px;font-size:14px;line-height:1.25;gap:3px}
+    .game-tile .tile-label small{font-size:11px;margin:0}
+    .game-tile .cover-art{aspect-ratio:16/10}
+    .catalog-header{border-top:1px solid var(--border);padding-top:24px;margin-top:24px}
+    .game-tile:focus-visible,.hero-play:focus-visible,#categories button:focus-visible,.navrail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .gamebar{padding:10px 0}
+    .gamebar h1{letter-spacing:-.4px}
+    @media(min-width:901px) and (pointer:fine),(min-width:1100px){
+      header{height:72px;padding:0 26px}
+      .search-wrap{width:min(450px,48vw);margin-left:auto}
+      .navrail{top:72px;width:180px;align-items:stretch;padding:22px 12px;gap:4px}
+      .navrail button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px;font-size:14px}
+      #categories{position:fixed;top:178px;bottom:12px;left:0;width:180px;padding:0 12px 12px;display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow-y:auto;flex-wrap:nowrap;background:transparent;z-index:16}
+      #categories button{width:100%;text-align:left;border-radius:8px;min-height:39px;padding:10px 12px;font-size:13px;flex:0 0 auto}
+      main{margin-left:180px;width:calc(100% - 180px);max-width:1640px;padding:24px 28px 42px}
+      footer{margin-left:208px;margin-right:28px}
+      .shelf-caption{display:none}
+      #featured-area>.feature-intro{max-height:370px}
+    }
+    @media(max-width:900px) and (pointer:coarse),(max-width:700px){
+      .brand{font-size:18px;gap:5px}
+      .brand-mark{width:26px;height:26px;border-radius:7px}
+      .brand-mark svg{width:18px;height:18px}
+      .feature-intro{min-height:0;gap:12px;padding:14px;border-radius:13px;margin-bottom:16px}
+      .feature-intro h1{font-size:29px;letter-spacing:-.8px}
+      .feature-intro p{font-size:12px;line-height:1.4}
+      .edition-label{font-size:9px;letter-spacing:.7px}
+      .hero-play{padding:8px 12px;min-height:44px;font-size:13px;margin-top:9px}
+      .hero-art .game-tile .cover-art{aspect-ratio:4/5}
+      .shelf-head{margin:17px 0 8px}
+      .shelf-head h2{font-size:18px}
+      .shelf{grid-auto-columns:clamp(146px,44vw,194px);gap:10px}
+      .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(min(145px,45%),1fr));gap:10px}
+      .game-tile .tile-label{min-height:54px;padding:8px 10px;font-size:13px}
+      .game-tile .tile-label small{font-size:10px}
+      .catalog-header{padding-top:18px;margin-top:18px}
+      #categories button{border-radius:9px}
+      .shelf-caption{font-size:10px}
+    }
+    @media(max-width:360px){.brand-mark{display:none}.feature-intro{grid-template-columns:1fr}.hero-art .game-tile .cover-art{aspect-ratio:16/10}}
   </style>
 </head>
 <body>
   <header>
-    <span>spiky<b>game</b></span>
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m14 2 3.5 8.5 8.5 3.5-8.5 3.5L14 26l-3.5-8.5L2 14l8.5-3.5z"/></svg></span><span>spiky<b>game</b></span></span>
     <label class="search-wrap">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
       <input id="game-search" type="search" placeholder="Search games" aria-label="Search games">
     </label>
   </header>
 
-  <aside class="navrail">
+  <aside class="navrail" aria-label="Main navigation">
+    <span class="rail-heading">ARCADE</span>
     <button id="nav-home" type="button">
       <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" stroke-linejoin="round" stroke-linecap="round"/></svg>
       Home
@@ -155,15 +218,16 @@
 
       <section id="featured-area">
         <div class="feature-intro">
-          <div>
-            <span class="edition-label">THE ARCADE / V3</span>
-            <h1>Explore the arcade.</h1>
-            <p>Explore free browser games and independent fan recreations.</p>
+          <div class="hero-copy">
+            <span class="edition-label">SPiKYGAME / FEATURED GAME</span>
+            <h1>Drive Mad.</h1>
+            <p>Take on wild tracks and tricky obstacles, or discover your next favorite game.</p>
+            <button type="button" id="hero-play" class="hero-play"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg> Play now</button>
           </div>
-          <span class="edition-mark">SG<span>.</span></span>
+          <div class="hero-art" id="hero-art"></div>
         </div>
 
-        <div class="shelf-head"><h2>Featured</h2></div>
+        <div class="shelf-head"><h2>Featured games</h2><span class="shelf-caption">Swipe to explore</span></div>
         <div class="shelf" id="spotlight"></div>
 
         <div class="shelf-head"><h2>Mobile classics</h2><button type="button" data-filter="Mobile">View all</button></div>
@@ -179,7 +243,7 @@
         <div class="shelf" id="three-shelf"></div>
       </section>
 
-      <div class="shelf-head">
+      <div class="shelf-head catalog-header">
         <h2 id="catalog-heading">All games</h2>
         <span id="catalog-count"></span>
       </div>
@@ -352,6 +416,11 @@
     return btn;
   }
   games.forEach(g => grid.appendChild(makeTile(g)));
+  const heroGame = games.find(g => g.id === "drive");
+  if (heroGame) {
+    document.getElementById("hero-art").appendChild(makeTile(heroGame));
+    document.getElementById("hero-play").onclick = () => openGame(heroGame);
+  }
 
   const cats = document.getElementById("categories");
   const categoryNames = ["All", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer"];
@@ -449,7 +518,14 @@
   }
 
   document.getElementById("back-home").onclick = home;
-  document.getElementById("nav-home").onclick = home;
+  document.getElementById("nav-home").onclick = () => {
+    if (!gameView.hidden) home();
+    category = "All";
+    document.getElementById("game-search").value = "";
+    [...cats.children].forEach(c => c.setAttribute("aria-pressed", String(c.textContent === "All")));
+    filterGames();
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  };
   document.getElementById("reload-game").onclick = () => { if (activeGame) frame.src = activeGame.src; };
 
   const player = document.getElementById("game-player");
