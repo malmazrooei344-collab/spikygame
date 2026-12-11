@@ -6,112 +6,115 @@
   <title>SpikyGame | Browser Games</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#111218;color:#f3f3f7;font:15px Arial,sans-serif}
-    :root{--accent:#8c73ff}
-    header{position:sticky;top:0;z-index:5;display:flex;align-items:center;background:#171820;padding:16px 24px;border-bottom:1px solid #2b2c36;font-size:24px;font-weight:bold}
-    header b{color:#a38aff}
-    main{max-width:1400px;padding:24px;margin-left:76px}
-    .navrail{position:fixed;left:0;top:61px;bottom:0;width:76px;border-right:1px solid #252730;background:#14151d;display:flex;flex-direction:column;align-items:center;padding:18px 5px}
-    .navrail button{background:#26233a;color:#eee;border:0;border-radius:9px;padding:12px 8px;cursor:pointer;font-size:12px}
-    .sectionheading{font-size:23px;margin:14px 0 18px}
-    .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:12px}
-    .game-tile{position:relative;overflow:hidden;border:0;border-radius:13px;background:#272839;color:white;cursor:pointer;aspect-ratio:16/10;transition:transform .15s,box-shadow .15s}
-    .game-tile:hover{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
-    .game-tile .bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#2a2b3d,#1e1f2b)}
-    .tile-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#131426ee);padding:20px 12px 10px;font-size:16px;font-weight:800}
-    .tile-label small{display:block;font-size:11px;font-weight:400;color:#c9c8d9;margin-top:3px}
-    .gamebar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-    .gamebar h1{margin:0;flex:1}
-    .back{background:#2c2d39;color:white;border:0;border-radius:7px;padding:10px 14px;cursor:pointer}
-    .player{background:#0d0e10;border:1px solid #34353b;border-radius:8px;overflow:hidden}
-    iframe{display:block;width:100%;height:70vh;min-height:360px;max-height:780px;border:0}
-    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:#aaa}
-    a{color:#a5db62}
-    .fullscreen-btn{background:#292b31;color:#eee;border:1px solid #52545d;border-radius:6px;padding:10px 15px;cursor:pointer}
-    .note{font-size:13px;color:#888;margin-top:8px}
+    :root{
+      --accent:#f4a261;
+      --bg:#141817;
+      --card:#27332b;
+      --header:#1b211e;
+      --text:#f2f1e8;
+      --muted:#b7c6b8;
+      --border:#3a453d;
+    }
+    body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    header{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:var(--header);border-bottom:1px solid var(--border)}
+    header b{color:var(--accent)}
+    .search-wrap{display:flex;align-items:center;gap:8px;background:#262e29;border:1px solid #3e4b40;border-radius:10px;padding:8px 12px;width:min(380px,50vw);color:#bfc1d0}
+    .search-wrap input{width:100%;background:none;border:0;outline:none;color:#fff;font:14px inherit}
+    .navrail{position:fixed;left:0;top:64px;bottom:0;width:72px;background:#1a201d;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:16px 6px;z-index:15}
+    .navrail button{background:#303e35;color:#f1c69e;border:0;border-radius:10px;padding:12px 6px;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+    .navrail svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+    main{max-width:1480px;margin:0 auto;padding:18px 20px 40px;margin-left:72px}
+    #categories{position:sticky;top:64px;z-index:10;background:var(--bg);padding:10px 0 14px;display:flex;gap:7px;flex-wrap:wrap}
+    #categories button{font-size:13px;padding:8px 14px;background:#252f28;border:1px solid #3b473e;border-radius:20px;color:#e8eee5;cursor:pointer}
+    #categories button[aria-pressed=true]{background:var(--accent);color:#252019;border-color:var(--accent);font-weight:600}
+    .feature-intro{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;margin-bottom:18px;border:1px solid var(--border);border-radius:12px;background:#222e26}
+    .edition-label{font-size:11px;letter-spacing:1.5px;color:#f1be8b;font-weight:700}
+    .feature-intro h1{font-size:clamp(22px,3.2vw,32px);margin:6px 0 4px;letter-spacing:-.8px}
+    .feature-intro p{margin:0;color:var(--muted);font-size:14px}
+    .edition-mark{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-3px;color:#d4d9c9}
+    .edition-mark span{color:var(--accent)}
+    .shelf-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px;gap:10px}
+    .shelf-head h2{font-size:19px;margin:0;letter-spacing:-.3px}
+    .shelf-head button{background:none;border:0;color:#f3bc8a;font-weight:700;cursor:pointer;padding:6px 0;font-size:13px}
+    .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,175px);gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+    .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+    .game-tile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .12s,box-shadow .12s;min-width:0}
+    .game-tile:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent)}
+    .game-tile .cover-art,.game-tile .bg{position:relative;width:100%;aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(145deg,#36455e,#24213d);overflow:hidden}
+    .game-tile .cover-art img,.game-tile .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .game-tile .tile-label{padding:9px 10px;background:#202a23;font-size:13px;font-weight:700;line-height:1.25}
+    .game-tile .tile-label small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}
+    .player{background:#101412;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    iframe{display:block;width:100%;height:70vh;min-height:380px;max-height:780px;border:0}
+    .gamebar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .gamebar h1{margin:0;flex:1;font-size:22px}
+    .back,.fullscreen-btn{background:#303e35;color:#f3f1e7;border:1px solid #48574c;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;color:#aaa;font-size:13px}
+    .note{font-size:13px;color:#888;margin-top:6px}
     [hidden]{display:none!important}
-    footer{margin:30px 24px 0 100px;padding:18px 0;border-top:1px solid #34353b;color:#aaa;font-size:12px}
-    @media(max-width:700px){.navrail{display:none}main{margin-left:0;padding:15px}.arcade-grid{grid-template-columns:repeat(2,1fr)}}
-      .game-tile:has(.cover-art){padding:0;text-align:left}
-    .cover-art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,var(--card-color),#151820)}
-    .cover-name{font-size:clamp(19px,3vw,30px);font-weight:900;letter-spacing:-.8px;text-align:center;padding:12px 8px 30px;line-height:1.05}
-    .cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .cover-art img[src*="fancade-drive-mad"]{object-position:center 68%}
-    .game-tile:has(.cover-art img) .tile-label{padding-top:22px;font-size:15px;background:linear-gradient(transparent,#10111bd9)}
-    .navrail button{display:flex;flex-direction:column;align-items:center;gap:6px}
-    .navrail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-  
-    .cover-art img{object-position:center}
-    .game-tile:has(.cover-art) .tile-label{padding:22px 10px 9px}
-    .game-tile:has(.cover-art) .cover-name{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
-    .game-tile:has(.cover-art):not(:has(img)) .cover-name{padding-bottom:36px}
-    .game-tile:has(.cover-art):not(:has(img)) .tile-label{font-size:0;background:none}
-    .game-tile:has(.cover-art):not(:has(img)) .tile-label small{font-size:11px}
-    .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));max-width:1250px}
-  
-    .dev-panel{position:fixed;z-index:50;right:16px;top:78px;width:min(340px,calc(100vw - 32px));border:1px solid #4b4d60;border-radius:12px;background:#222430;color:#f4f4f7;padding:16px;box-shadow:0 10px 35px #0008}
-    .dev-panel h2{font-size:18px;margin:0 0 10px}.dev-panel p{font-size:12px;line-height:1.4;color:#c2c4d1}
-    .dev-panel button,.dev-panel input,.dev-panel select{border:1px solid #505366;background:#303342;color:#fff;border-radius:6px;padding:8px;margin:4px 0;font:inherit;max-width:100%}
-    .dev-panel button{cursor:pointer}.dev-panel label{display:block;margin:6px 0}.dev-actions{display:grid;gap:4px}
-    body.dev-large .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-    #dev-message{position:fixed;z-index:60;bottom:20px;left:50%;transform:translateX(-50%);padding:15px 20px;background:#293e4a;color:white;border:1px solid #77b6bc;border-radius:10px;max-width:90%;text-align:center}
-    #game-player:fullscreen{border:0;width:100%;height:100%}#game-player:fullscreen iframe{width:100%;height:100%;max-height:none}
-  header{justify-content:space-between;gap:20px}.search-wrap{display:flex;align-items:center;gap:10px;background:#252735;border:1px solid #393c4d;border-radius:12px;padding:10px 14px;width:min(440px,55vw);color:#bfc1d0}.search-wrap input{width:100%;background:none;border:0;outline:none;color:#fff;font:15px Arial}.hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:28px;border-radius:16px;background:linear-gradient(110deg,#25233c,#42327a);margin-bottom:20px}.hero h1{font-size:clamp(23px,4vw,38px);margin:9px 0}.hero p{color:#d6d3e6;margin:0}.eyebrow{font-size:11px;letter-spacing:2px;color:#c3b5ff}.hero-play,#categories button{border:0;border-radius:9px;color:#fff;background:#393b4c;padding:11px 15px;cursor:pointer;font-weight:bold}.hero-play,#categories button[aria-pressed=true]{background:#7658eb}#categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.arcade-grid{max-width:none;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.game-tile .text-cover{font-size:22px;font-weight:bold;text-align:center;padding:10px 10px 30px;background:linear-gradient(135deg,#36455e,#24213d)}.text-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.game-tile .tile-label{text-align:left}.game-tile:has(.text-cover):not(:has(img)) .tile-label{font-size:0;background:none}.game-tile:has(.text-cover):not(:has(img)) .tile-label small{font-size:11px}@media(max-width:700px){header{padding:12px}.hero{padding:18px;flex-wrap:wrap}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}footer{margin-left:15px}}
-
-    body{background:#101116}header{height:70px;background:#16171e;padding:12px 24px;position:sticky}.navrail{top:70px;width:76px}main{max-width:1600px;margin-right:auto;padding:20px 24px 36px}
-    #categories{position:sticky;top:70px;z-index:4;background:#101116;padding:9px 0 14px;margin:0 0 14px;gap:7px}
-    #categories button{font-size:13px;padding:10px 15px;background:#24262f;border:1px solid #343641;border-radius:20px}#categories button[aria-pressed=true]{background:#7655ed;border-color:#8b70f8}
-    .spotlight{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:130px 130px;gap:10px;margin-bottom:28px}.spotlight .game-tile{aspect-ratio:auto;width:100%;height:100%;min-width:0}.spotlight .game-tile:first-child{grid-row:span 2}.spotlight .game-tile:nth-child(4){grid-column:span 2}.spotlight .tile-label{font-size:20px}.spotlight .game-tile:first-child .tile-label{font-size:28px;padding:42px 20px 17px}
-    .shelf-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 12px;gap:10px}.shelf-head h2{font-size:21px;margin:0}.shelf-head button{background:none;border:0;color:#c5b5ff;font-weight:700;cursor:pointer;padding:8px}.shelf-head span{font-size:12px;color:#aaa}
-    .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,205px);gap:10px;overflow-x:auto;padding:4px 3px 13px;scrollbar-width:thin}
-    .game-tile{padding:0;border:1px solid #292b34;border-radius:12px;min-width:0}.game-tile:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent)}.arcade-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
-    .game-tile .tile-label{padding:22px 11px 10px;background:linear-gradient(transparent,#11121be8)}.game-tile:has(.text-cover):not(:has(img)) .tile-label{font-size:0;background:none}.game-tile .text-cover{font-size:clamp(16px,2vw,22px)}
-    @media(max-width:700px){header{padding:10px 14px;height:62px}.search-wrap{padding:8px 10px}main{padding:13px;margin:0}#categories{top:62px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}.spotlight{grid-template-columns:1fr 1fr;grid-template-rows:140px 100px 100px}.spotlight .game-tile:first-child{grid-row:auto;grid-column:span 2}.spotlight .game-tile:nth-child(4){grid-column:span 2}.spotlight .game-tile:first-child .tile-label{font-size:22px}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{grid-auto-columns:155px}}
-
-    :root{--accent:#f4a261;color-scheme:dark}
-    body{background:#141817;color:#f2f1e8}
-    header{background:#1b211e;border-bottom:1px solid #323d35;height:72px}
-    header b{color:#f4ad73} .navrail{background:#1a201d;border-color:#323d35;top:72px}
-    .navrail button{background:#303e35;color:#f1c69e}.search-wrap{background:#262e29;border-color:#3e4b40}
-    #categories{background:#141817;top:72px}#categories button{background:#252f28;border-color:#3b473e;color:#e8eee5}#categories button[aria-pressed=true]{background:#efaa72;color:#252019;border-color:#efaa72}
-    .feature-intro{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;margin-bottom:16px;border:1px solid #39473c;border-radius:8px;background:#222e26}
-    .edition-label{font-size:11px;letter-spacing:2px;color:#f1be8b;font-weight:700}.feature-intro h1{font-size:clamp(25px,4vw,43px);margin:8px 0 5px;letter-spacing:-1.7px}.feature-intro p{margin:0;color:#b7c6b8}.edition-mark{font-size:clamp(36px,7vw,80px);font-weight:900;letter-spacing:-5px;color:#d4d9c9}.edition-mark span{color:#efaa72}
-    .game-tile{border-radius:8px;border-color:#3a453d;background:#27332b}.game-tile .tile-label{background:linear-gradient(transparent,#121916ed)}.shelf-head button{color:#f3bc8a}.shelf-head h2{letter-spacing:-.4px}
-    .edition-cover{position:absolute;inset:0}.edition-cover svg{width:100%;height:100%;object-fit:cover}.edition-cover+.tile-label{font-size:15px!important}
-    .player{background:#101412;border-color:#39473c}.fullscreen-btn,.back{background:#303e35;border-color:#48574c;color:#f3f1e7}.dev-panel{background:#262f29;border-color:#48574c}footer{border-color:#39473c}
-    @media(max-width:700px){header{height:62px}#categories{top:62px}.feature-intro{padding:15px}.edition-mark{letter-spacing:-2px}}
-  
-    /* Compact, consistent thumbnail sizing across every game collection. */
-    .feature-intro{padding:16px 20px;margin-bottom:12px}
-    .feature-intro h1{font-size:clamp(23px,3vw,33px)}
-    .edition-mark{font-size:clamp(28px,4vw,52px)}
-    .featured-heading{margin:14px 0 10px}
-    #catalog .spotlight,#catalog .arcade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:10px;max-width:none;align-items:start}
-    #catalog .spotlight{margin-bottom:20px}
-    #catalog .spotlight .game-tile{grid-row:auto;grid-column:auto}
-    #catalog .shelf{grid-auto-columns:clamp(145px,14vw,180px);align-items:start}
-    #catalog .game-tile{display:flex;flex-direction:column;width:100%;height:auto;aspect-ratio:auto;min-width:0;min-height:0;padding:0;text-align:left;overflow:hidden}
-    #catalog .game-tile .cover-art,#catalog .game-tile .bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;flex:none;overflow:hidden;display:grid;place-items:center;padding:0}
-    #catalog .game-tile .cover-art img,#catalog .game-tile .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#19211d}
-    #catalog .game-tile .edition-cover svg{display:block;width:100%;height:100%;object-fit:contain}
-    #catalog .game-tile .cover-name,#catalog .game-tile .text-cover{font-size:clamp(13px,1.6vw,18px);padding:8px;text-align:center;overflow-wrap:anywhere}
-    #catalog .game-tile .cover-art:has(img) .cover-name{visibility:hidden}
-    #catalog .game-tile .text-cover:has(img){font-size:0}
-    #catalog .game-tile .tile-label{position:relative;inset:auto;display:block;flex:none;width:100%;min-height:51px;padding:8px 9px;background:#202a23;color:#f2f1e8;font-size:13px!important;font-weight:700;line-height:1.25;text-align:left}
-    #catalog .game-tile .tile-label small{display:block;font-size:10px!important;line-height:1.2;margin-top:4px;color:#b7c6b8;font-weight:400}
-    #catalog .game-tile:hover{transform:translateY(-1px)}
-    body.dev-large #catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-    @media(max-width:700px){#catalog .spotlight,#catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}#catalog .shelf{grid-auto-columns:145px}.feature-intro{padding:12px 15px}.shelf-head h2{font-size:18px}}
-    @media(min-width:1100px){#catalog .spotlight,#catalog .arcade-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
-  .direct-cover{background:linear-gradient(145deg,hsl(var(--hue) 27% 46%),#192b24)!important}.direct-cover svg{display:block;width:100%;height:100%;object-fit:contain}#catalog .direct-cover+.tile-label{font-size:13px!important}.direct-cover{overflow:hidden}</style>
+    footer{margin:28px 20px 0 92px;padding:16px 0;border-top:1px solid var(--border);color:#aaa;font-size:12px}
+    @media(max-width:700px){
+      .navrail{display:none}
+      main{margin-left:0;padding:12px}
+      header{padding:0 12px;height:56px}
+      #categories{top:56px;overflow:auto;flex-wrap:nowrap;white-space:nowrap;padding-bottom:10px}
+      .arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .shelf{grid-auto-columns:140px}
+      footer{margin-left:12px}
+    }
+  </style>
 </head>
 <body>
-  <header><span>spiky<b>game</b></span><label class="search-wrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="game-search" type="search" placeholder="Search games" aria-label="Search games"></label></header>
-  <aside class="navrail"><button id="nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" stroke-linejoin="round" stroke-linecap="round"/></svg>Home</button></aside>
+  <header>
+    <span>spiky<b>game</b></span>
+    <label class="search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+      <input id="game-search" type="search" placeholder="Search games" aria-label="Search games">
+    </label>
+  </header>
+
+  <aside class="navrail">
+    <button id="nav-home" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      Home
+    </button>
+  </aside>
 
   <main>
     <section id="catalog">
-      <nav id="categories" aria-label="Game categories"></nav><section id="featured-area"><div class="feature-intro"><div><span class="edition-label">THE ARCADE / V3</span><h1>Explore the arcade.</h1><p>Direct game players. No external portal links.</p></div><span class="edition-mark">SG<span>.</span></span></div><div class="shelf-head featured-heading"><h2>Featured games</h2></div><div class="spotlight" id="spotlight"></div><div class="shelf-head"><h2>3D and racing</h2><button type="button" data-filter="3D">View all</button></div><div class="shelf" id="three-shelf"></div><div class="shelf-head"><h2>Two-player games</h2><button type="button" data-filter="Two player">View all</button></div><div class="shelf" id="two-shelf"></div><div class="shelf-head"><h2>Spooky adventures</h2><button type="button" data-filter="Spooky">View all</button></div><div class="shelf" id="spooky-shelf"></div></section><div class="shelf-head"><h2 class="sectionheading" id="catalog-heading">All games</h2><span id="catalog-count"></span></div><p id="empty-games" hidden>No games match your search.</p>
+      <nav id="categories" aria-label="Game categories"></nav>
+
+      <section id="featured-area">
+        <div class="feature-intro">
+          <div>
+            <span class="edition-label">THE ARCADE / V3</span>
+            <h1>Explore the arcade.</h1>
+            <p>Direct players + unofficial ports (FNF / FNAF fan versions). BitLife still omitted.</p>
+          </div>
+          <span class="edition-mark">SG<span>.</span></span>
+        </div>
+
+        <div class="shelf-head"><h2>Featured</h2></div>
+        <div class="shelf" id="spotlight"></div>
+
+        <div class="shelf-head"><h2>3D & Racing</h2><button type="button" data-filter="3D">View all</button></div>
+        <div class="shelf" id="three-shelf"></div>
+
+        <div class="shelf-head"><h2>Rhythm (FNF)</h2><button type="button" data-filter="Rhythm">View all</button></div>
+        <div class="shelf" id="rhythm-shelf"></div>
+
+        <div class="shelf-head"><h2>Spooky / FNAF-style</h2><button type="button" data-filter="Spooky">View all</button></div>
+        <div class="shelf" id="spooky-shelf"></div>
+
+        <div class="shelf-head"><h2>Two-player</h2><button type="button" data-filter="Two player">View all</button></div>
+        <div class="shelf" id="two-shelf"></div>
+      </section>
+
+      <div class="shelf-head">
+        <h2 id="catalog-heading">All games</h2>
+        <span id="catalog-count"></span>
+      </div>
+      <p id="empty-games" hidden>No games match your search.</p>
       <div class="arcade-grid" id="grid"></div>
     </section>
 
@@ -125,123 +128,151 @@
       </div>
       <div class="bar">
         <span id="game-credit"></span>
-        <button class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
-        <a id="game-link" hidden></a><button class="back" id="reload-game" type="button">Reload game</button>
+        <div style="display:flex;gap:8px">
+          <button class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
+          <button class="back" id="reload-game" type="button">Reload</button>
+        </div>
       </div>
       <p class="note" id="game-note" hidden></p>
     </section>
   </main>
 
-  <aside class="dev-panel" id="dev-panel" hidden aria-label="Local developer preview"><h2>Developer preview</h2><button type="button" id="dev-close">Close</button><p>Local preview only. Changes affect this tab, not other visitors. The demo PIN is visible in the public code and is not real authentication.</p><form id="dev-lock"><label for="dev-pin">Demo PIN</label><input id="dev-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4"><button type="submit">Unlock</button><p id="dev-error" role="status"></p></form><div id="dev-tools" hidden><div class="dev-actions"><label>Accent <select id="dev-accent"><option value="#f4a261">Amber</option><option value="#a5db62">Green</option><option value="#62b5ef">Blue</option></select></label><button id="dev-size" type="button">Toggle card size</button><button id="dev-preview" type="button">Preview friendly surprise</button><button id="dev-drive" type="button">Test Drive Mad</button><button id="dev-reset" type="button">Reset preview</button><label for="dev-game-select">Preview a catalog game</label><select id="dev-game-select"></select><button id="dev-apply-game" type="button">Apply to my tab</button><p>Preview tools never change another visitor’s game.</p></div></div></aside><div id="dev-message" role="status" hidden>Surprise! You found the developer preview.</div><footer>SpikyGame — independent project. Games belong to their respective creators.</footer>
+  <footer>SpikyGame — independent project. Official games belong to their creators. FNAF ports are fan-made and unofficial. No official BitLife browser version included.</footer>
 
 <script>
-  // ====================== GAMES LIST ======================
-  // Add more games here easily. Keep src working.
   const games = [
-    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
+    // Original solid ones
+    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving · 3D", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
     { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
     { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
-    {"id":"dr1v3n-wild","title":"DR1V3N WILD","genre":"3D · Racing","credit":"Frank Force / js13kGames","src":"https://play.js13kgames.com/dr1v3n-wild/","link":"https://js13kgames.com/games/dr1v3n-wild","source":"direct"},
-    {"id":"coup-ahoo","title":"Coup Ahoo","genre":"Adventure · Strategy","credit":"Antti Haavikko / js13kGames","src":"https://play.js13kgames.com/coup-ahoo/","link":"https://js13kgames.com/games/coup-ahoo","source":"direct"},
-    {"id":"13-steps-to-escape","title":"13 Steps to Escape","genre":"Adventure · Puzzle","credit":"Jonathan Vallet / js13kGames","src":"https://play.js13kgames.com/13-steps-to-escape/","link":"https://js13kgames.com/games/13-steps-to-escape","source":"direct"},
-    {"id":"the-way-of-the-dodo","title":"The Way of the Dodo","genre":"Adventure · Platformer","credit":"Jesper Rasmussen / js13kGames","src":"https://play.js13kgames.com/the-way-of-the-dodo/","link":"https://js13kgames.com/games/the-way-of-the-dodo","source":"direct"},
-    {"id":"ghosted","title":"Ghosted","genre":"Spooky · Adventure","credit":"Jani Nykänen / js13kGames","src":"https://play.js13kgames.com/ghosted/","link":"https://js13kgames.com/games/ghosted","source":"direct"},
-    {"id":"furball","title":"Furball","genre":"Adventure · Platformer","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/furball/","link":"https://js13kgames.com/games/furball","source":"direct"},
-    {"id":"path-to-glory","title":"Path to Glory","genre":"Adventure","credit":"Rémi Vansteelandt / js13kGames","src":"https://play.js13kgames.com/path-to-glory/","link":"https://js13kgames.com/games/path-to-glory","source":"direct"},
-    {"id":"casual-crusade","title":"Casual Crusade","genre":"Adventure · Strategy","credit":"Antti Haavikko / js13kGames","src":"https://play.js13kgames.com/casual-crusade/","link":"https://js13kgames.com/games/casual-crusade","source":"direct"},
-    {"id":"space-garden","title":"Space Garden","genre":"Simulation · Adventure","credit":"Ryan Malm / js13kGames","src":"https://play.js13kgames.com/space-garden/","link":"https://js13kgames.com/games/space-garden","source":"direct"},
-    {"id":"13th-restaurant-rush","title":"13th Restaurant Rush","genre":"Simulation","credit":"Logan Tempez / js13kGames","src":"https://play.js13kgames.com/13th-restaurant-rush/","link":"https://js13kgames.com/games/13th-restaurant-rush","source":"direct"},
-    {"id":"nimbo","title":"Nimbo","genre":"Adventure · Platformer","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/nimbo/","link":"https://js13kgames.com/games/nimbo","source":"direct"},
-    {"id":"blackout","title":"Blackout","genre":"Adventure · Platformer","credit":"Andrew Avdeev / js13kGames","src":"https://play.js13kgames.com/blackout/","link":"https://js13kgames.com/games/blackout","source":"direct"},
-    {"id":"unidrop","title":"UniDrop","genre":"Arcade · Adventure","credit":"Millz Tyler / js13kGames","src":"https://play.js13kgames.com/unidrop/","link":"https://js13kgames.com/games/unidrop","source":"direct"},
-    {"id":"splat-paddlers","title":"Splat Paddlers","genre":"Sports · Two player","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/splat-paddlers/","link":"https://js13kgames.com/games/splat-paddlers","source":"direct"},
-    {"id":"star-hopper-glitch-jump","title":"Star Hopper: Glitch Jump","genre":"Adventure · Simulation","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/star-hopper-glitch-jump/","link":"https://js13kgames.com/games/star-hopper-glitch-jump","source":"direct"},
-    {"id":"dont-go-back","title":"Don't Go Back","genre":"Adventure · Puzzle","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/dont-go-back/","link":"https://js13kgames.com/games/dont-go-back","source":"direct"},
-    {"id":"a-driving-game-where-actually-your-car-is-the-worst","title":"The Worst Car","genre":"Racing","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/a-driving-game-where-actually-your-car-is-the-worst/","link":"https://js13kgames.com/games/a-driving-game-where-actually-your-car-is-the-worst","source":"direct"},
-    {"id":"the-curse-of-13-cats","title":"The Curse of 13 Cats","genre":"Spooky · Strategy","credit":"Kamil Żurek / js13kGames","src":"https://play.js13kgames.com/the-curse-of-13-cats/","link":"https://js13kgames.com/games/the-curse-of-13-cats","source":"direct"},
-    {"id":"blobrising","title":"Blob Rising","genre":"Puzzle · Arcade","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/blobrising/","link":"https://js13kgames.com/games/blobrising","source":"direct"},
-    {"id":"catto","title":"Catto","genre":"Arcade · Adventure","credit":"chewear / js13kGames","src":"https://play.js13kgames.com/catto/","link":"https://js13kgames.com/games/catto","source":"direct"},
-    {"id":"we-must-go-back","title":"We Must Go Back!","genre":"Arcade · Platformer","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/we-must-go-back/","link":"https://js13kgames.com/games/we-must-go-back","source":"direct"},
-    {"id":"prism-pour","title":"Prism Pour","genre":"Puzzle","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/prism-pour/","link":"https://js13kgames.com/games/prism-pour","source":"direct"},
-    {"id":"galaxies","title":"Galaxies","genre":"Puzzle","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/galaxies/","link":"https://js13kgames.com/games/galaxies","source":"direct"},
-    {"id":"13-geese-defending-rome","title":"13 Geese Defending Rome","genre":"Strategy · Puzzle","credit":"js13kGames developer / js13kGames","src":"https://play.js13kgames.com/13-geese-defending-rome/","link":"https://js13kgames.com/games/13-geese-defending-rome","source":"direct"},
-    {"id":"open-golf","title":"Open Golf","genre":"3D · Sports","src":"https://mgerdes.github.io/minigolf.html","credit":"Michael Gerdes / Open Golf","link":"https://github.com/mgerdes/Open-Golf"},
-    {"id":"pmndrs-racing","title":"Racing Game","genre":"3D · Racing","src":"https://racing.pmnd.rs/","credit":"Poimandres community","link":"https://github.com/pmndrs/racing-game","cover":"https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp"},
-    {"id":"astray","title":"Astray","genre":"3D · Adventure","src":"https://wwwtyro.github.io/Astray/","credit":"wwwtyro","link":"https://github.com/wwwtyro/Astray"},
-    {"id":"co-op-platformer","title":"Platformer Co-op","genre":"Adventure · Two player","src":"https://r4nd3l.github.io/Platformer/","credit":"r4nd3l","link":"https://github.com/r4nd3l/Platformer"},
+    { id: "dr1v3n-wild", title: "DR1V3N WILD", genre: "3D · Racing", credit: "Frank Force / js13kGames", src: "https://play.js13kgames.com/dr1v3n-wild/", link: "https://js13kgames.com/games/dr1v3n-wild", source: "direct" },
+    { id: "ghosted", title: "Ghosted", genre: "Spooky · Adventure", credit: "Jani Nykänen / js13kGames", src: "https://play.js13kgames.com/ghosted/", link: "https://js13kgames.com/games/ghosted", source: "direct" },
+    { id: "the-curse-of-13-cats", title: "The Curse of 13 Cats", genre: "Spooky · Strategy", credit: "Kamil Żurek / js13kGames", src: "https://play.js13kgames.com/the-curse-of-13-cats/", link: "https://js13kgames.com/games/the-curse-of-13-cats", source: "direct" },
+    { id: "open-golf", title: "Open Golf", genre: "3D · Sports", src: "https://mgerdes.github.io/minigolf.html", credit: "Michael Gerdes", link: "https://github.com/mgerdes/Open-Golf" },
+    { id: "pmndrs-racing", title: "Racing Game", genre: "3D · Racing", src: "https://racing.pmnd.rs/", credit: "Poimandres", link: "https://github.com/pmndrs/racing-game", cover: "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp" },
+    { id: "astray", title: "Astray", genre: "3D · Adventure", src: "https://wwwtyro.github.io/Astray/", credit: "wwwtyro", link: "https://github.com/wwwtyro/Astray" },
+    { id: "co-op-platformer", title: "Platformer Co-op", genre: "Adventure · Two player", src: "https://r4nd3l.github.io/Platformer/", credit: "r4nd3l", link: "https://github.com/r4nd3l/Platformer" },
+    { id: "splat-paddlers", title: "Splat Paddlers", genre: "Sports · Two player", credit: "js13kGames", src: "https://play.js13kgames.com/splat-paddlers/", link: "https://js13kgames.com/games/splat-paddlers", source: "direct" },
+    { id: "coup-ahoo", title: "Coup Ahoo", genre: "Adventure · Strategy", credit: "Antti Haavikko / js13kGames", src: "https://play.js13kgames.com/coup-ahoo/", link: "https://js13kgames.com/games/coup-ahoo", source: "direct" },
+    { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/", link: "https://js13kgames.com/games/the-way-of-the-dodo", source: "direct" },
+
+    // Unofficial ports requested
+    { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (original Newgrounds)", link: "https://www.newgrounds.com/portal/view/770371", note: "Official free version on Newgrounds. Some browsers may block iframe — open in new tab if needed." },
+    { id: "fnaf1", title: "FNAF 1 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/1/", credit: "Fan HTML5 port by irv77 — NOT official, not approved by Scott Cawthon", link: "https://irv77.github.io/hd_fnaf/1/", note: "Unofficial fan recreation." },
+    { id: "fnaf2", title: "FNAF 2 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/2/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/2/", note: "Unofficial fan recreation." },
+    { id: "fnaf3", title: "FNAF 3 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/3/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/3/", note: "Unofficial fan recreation." },
+    { id: "fnaf4", title: "FNAF 4 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/4/", credit: "Fan HTML5 port by irv77 — NOT official", link: "https://irv77.github.io/hd_fnaf/4/", note: "Unofficial fan recreation." },
   ];
 
-  // ====================== RENDER ======================
   const grid = document.getElementById("grid");
   const catalog = document.getElementById("catalog");
   const gameView = document.getElementById("game-view");
   const frame = document.getElementById("game-frame");
   const titleEl = document.getElementById("game-title");
   const creditEl = document.getElementById("game-credit");
-  const linkEl = document.getElementById("game-link");
   const noteEl = document.getElementById("game-note");
+  let activeGame = null;
+  let category = "All";
 
-  const covers = {"drive":"https://www.fancade.com/press/fancade-drive-mad.png","roper":"https://doodlejump-2.io/data/image/game/roper/roper.png","oddbot":"https://imgk.gombis.com/i/odd-bot-fancade/20230314053526/8c6b31423171baa5b4777a87aed836fe.png?fit=crop&format=jpg&height=630&metadata=none&quality=90&width=1200","dr1v3n-wild":"https://raw.githubusercontent.com/KilledByAPixel/Drive13K/main/screenshot.png","pmndrs-racing":"https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp"};
-  const cardColors = {};
-  const localArt = {};
-  function localCover(g){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${cardColors[g.id] || "#273343"}"/>${localArt[g.id] || ""}</svg>`);}
-  const extraIds = new Set();
+  const covers = {
+    "drive": "https://www.fancade.com/press/fancade-drive-mad.png",
+    "pmndrs-racing": "https://raw.githubusercontent.com/pmndrs/racing-game/main/thumbnail.webp"
+  };
+
   games.forEach(g => {
     const btn = document.createElement("button");
     btn.className = "game-tile";
-    btn.dataset.gameId=g.id;
-    btn.type="button";
-    btn.setAttribute("aria-label",g.title);
+    btn.dataset.gameId = g.id;
+    btn.type = "button";
+    btn.setAttribute("aria-label", g.title);
+
+    const hasCover = covers[g.id] || g.cover;
     btn.innerHTML = `
-      ${covers[g.id] || cardColors[g.id] ? `<div class="cover-art" style="--card-color:${cardColors[g.id] || "#303346"}"><span class="cover-name">${g.title}</span>${covers[g.id] ? `<img src="${covers[g.id].replace(/&/g,"&amp;")}" alt="${g.title} game artwork" loading="lazy">` : ""}</div>` : `<div class="bg">${g.emoji}</div>`}
+      <div class="cover-art">
+        ${hasCover ? `<img src="${hasCover}" alt="" loading="lazy" onerror="this.remove()">` : `<span style="font-size:32px">${g.emoji || "🎮"}</span>`}
+      </div>
       <span class="tile-label">${g.title}<small>${g.genre}</small></span>
     `;
-    const img=btn.querySelector(".cover-art img");
-    if(localArt[g.id]){const localImg=img||document.createElement("img");localImg.alt=g.title+" illustration";localImg.src=localCover(g);if(!img)btn.querySelector(".cover-art").appendChild(localImg);}else if(img){img.addEventListener("error",()=>img.remove(),{once:true});}
-    if(extraIds.has(g.id)){const img2=document.createElement("img");img2.alt="";img2.loading="lazy";img2.src="https://img.cdn.famobi.com/portal/html5games/images/tmp/"+g.id.split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join("")+"Teaser.jpg";img2.onerror=()=>img2.remove();const bg=btn.querySelector(".bg");if(bg){bg.textContent=g.title;bg.classList.add("text-cover");bg.appendChild(img2);}}
-    if(g.cover&&!covers[g.id]){const old=btn.querySelector(".bg");if(old){old.textContent=g.title;old.classList.add("text-cover");const pic=document.createElement("img");pic.alt="";pic.loading="lazy";pic.src=g.cover;pic.onerror=()=>pic.remove();old.appendChild(pic);}}
-    else if(g.id!=="bitlife"&&btn.querySelector(".bg")&&!extraIds.has(g.id)){const fallback=btn.querySelector(".bg");fallback.classList.add("text-cover");fallback.textContent=g.title;}
-    if(["slope-spooky","monster-dash-1","emberless","fireboy-and-watergirl-2-light-temple","fireboy-and-watergirl-7-and-friends","fireboy-and-watergirl-1-forest-temple","fireboy-and-watergirl-3-ice-temple","spiderbubu","prison-twins","escape-school-duel","ghost-pumpkin-battle"].includes(g.id)){
-      const bg=btn.querySelector(".bg");
-      if(bg){bg.textContent="";bg.classList.add("edition-cover");
-        const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 320 200");svg.setAttribute("aria-hidden","true");
-        const spooky=/Spooky/.test(g.genre), duo=/Two player/.test(g.genre);
-        svg.innerHTML=spooky?'<circle cx="245" cy="48" r="33" fill="#f1cc83"/><path d="M0 160L60 75 115 153 170 91 240 160 320 105V200H0Z" fill="#211f37"/><path d="M0 169Q65 123 126 169T256 169T384 169V200H0Z" fill="#15182b"/><path d="M109 116v-24a24 24 0 0 1 48 0v24l-12-9-12 9-12-9z" fill="#e8dfd3"/><circle cx="125" cy="91" r="3" fill="#282a37"/><circle cx="141" cy="91" r="3" fill="#282a37"/>':duo?'<path d="M0 156H320V200H0Z" fill="#1a2b34"/><path d="M30 140h90v14H30zM200 117h90v14h-90zM122 73h76v14h-76z" fill="#a0aea8"/><circle cx="86" cy="95" r="17" fill="#ffb067"/><rect x="73" y="112" width="26" height="31" rx="8" fill="#ffb067"/><circle cx="240" cy="68" r="17" fill="#6dd7d2"/><rect x="227" y="85" width="26" height="33" rx="8" fill="#6dd7d2"/>':'<circle cx="242" cy="46" r="36" fill="#f4cf89"/><path d="M0 170L95 65 160 143 234 87 320 156V200H0Z" fill="#344d54"/><path d="M30 153h104v14H30zM183 112h97v14h-97z" fill="#a2c1ac"/><path d="M136 106l18-24 18 24-18 25z" fill="#f4a965"/>';
-        bg.appendChild(svg);bg.style.background=spooky?"#65506e":duo?"#2e6264":"#537874";
-      }
-    }
-    if(g.source==="direct"&&!covers[g.id]){const bg=btn.querySelector(".bg");if(bg){bg.textContent="";bg.classList.add("direct-cover");const kind=/Racing/.test(g.genre)?"race":/Two player/.test(g.genre)?"duo":/Spooky/.test(g.genre)?"spooky":/Simulation/.test(g.genre)?"sim":/Puzzle|Strategy/.test(g.genre)?"puzzle":"adventure";const n=Array.from(g.id).reduce((a,c)=>a+c.charCodeAt(0),0);bg.style.setProperty("--hue",String(n%360));const icon={race:'<path d="M45 160l90-120h50l90 120" fill="none" stroke="#fff" stroke-width="3"/><path d="M160 43v117" stroke="#fff" stroke-width="3" stroke-dasharray="9 8"/><rect x="132" y="105" width="56" height="27" rx="9" fill="#f0b770"/><circle cx="143" cy="132" r="8" fill="#25332d"/><circle cx="177" cy="132" r="8" fill="#25332d"/>',duo:'<circle cx="105" cy="86" r="27" fill="#91d1ce"/><circle cx="215" cy="86" r="27" fill="#efb478"/><path d="M85 130v-15h40v15M195 130v-15h40v15" stroke="#f2f1e8" stroke-width="9" stroke-linecap="round"/><circle cx="160" cy="133" r="12" fill="#fff"/>',spooky:'<circle cx="246" cy="41" r="29" fill="#f2ce91"/><path d="M110 142v-41a50 50 0 0 1 100 0v41l-25-14-25 14-25-14z" fill="#e7e8e1"/><circle cx="145" cy="99" r="5" fill="#27332b"/><circle cx="175" cy="99" r="5" fill="#27332b"/>',sim:'<path d="M68 145V90h54v55m12 0V50h54v95m12 0V78h52v67" fill="#b7d6ad" stroke="#eff3e6" stroke-width="3"/><path d="M58 150h206" stroke="#f0b770" stroke-width="5"/>',puzzle:'<g fill="#a9c9b5" stroke="#25332d" stroke-width="3"><rect x="99" y="39" width="60" height="60" rx="8"/><rect x="161" y="39" width="60" height="60" rx="8"/><rect x="99" y="101" width="60" height="60" rx="8"/><rect x="161" y="101" width="60" height="60" rx="8" fill="#f0b770"/></g>',adventure:'<circle cx="235" cy="43" r="31" fill="#eeca91"/><path d="M0 150l76-77 64 60 67-90 113 107v50H0z" fill="#223f39"/><path d="M0 161l80-25 80 26 80-18 80 17v39H0z" fill="#54816c"/><path d="M145 115l15-20 15 20-15 20z" fill="#f0b770"/>'};bg.innerHTML='<svg viewBox="0 0 320 200" aria-hidden="true">'+icon[kind]+'</svg>';}}
     btn.onclick = () => openGame(g);
     grid.appendChild(btn);
   });
 
-  const search=document.getElementById("game-search"),cats=document.getElementById("categories");let category="All",activeGame=null;
-  const categoryNames=["All","3D","Two player","Spooky","Racing","Parkour","Sports","Adventure","Arcade","Puzzle","Simulation"];
-  const threeIds=new Set(["drive","dr1v3n-wild"]);
-  function matchesCategory(g){if(category==="All")return true;if(category==="3D")return threeIds.has(g.id)||/3d/i.test(g.genre);if(category==="Parkour")return /parkour|obby|obstacle/i.test(g.title+" "+g.genre);if(category==="Two player")return /two.player|2 players/i.test(g.genre);if(category==="Racing")return /racing|driving/i.test(g.genre);if(category==="Adventure")return /adventure|platform/i.test(g.genre);return g.genre.toLowerCase().includes(category.toLowerCase());}
-  function filterGames(){let count=0;const q=search.value.trim().toLowerCase();for(const tile of grid.children){const g=games.find(x=>x.id===tile.dataset.gameId);if(!g)continue;tile.hidden=!(matchesCategory(g)&&(g.title+" "+g.genre).toLowerCase().includes(q));if(!tile.hidden)count++;}document.getElementById("catalog-heading").textContent=(category==="All"?"All games":category)+" · "+count;document.getElementById("empty-games").hidden=count!==0;document.getElementById("featured-area").hidden=category!=="All"||!!q;document.getElementById("catalog-count").textContent=count+" titles";}
-  for(const name of categoryNames){const b=document.createElement("button");b.textContent=name;b.type="button";b.setAttribute("aria-pressed",String(name===category));b.onclick=()=>{category=name;for(const c of cats.children)c.setAttribute("aria-pressed",String(c===b));filterGames()};cats.appendChild(b);}
-  search.addEventListener("input",()=>{if(catalog.hidden)home();filterGames()});
-  function selectCategory(name){category=name;for(const b of cats.children)b.setAttribute("aria-pressed",String(b.textContent===name));filterGames();window.scrollTo(0,0);}
-  document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>selectCategory(b.dataset.filter));
-  function copyTile(id,container,featured=false){const src=Array.from(grid.children).find(t=>t.dataset.gameId===id),g=games.find(x=>x.id===id);if(!src||!g)return;const card=src.cloneNode(true);card.onclick=()=>openGame(g);card.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));if(featured)card.classList.add("spotlight-tile");container.appendChild(card);}
-  ["drive","dr1v3n-wild","pmndrs-racing","open-golf","co-op-platformer","roper"].forEach(id=>copyTile(id,document.getElementById("spotlight"),true));
-  ["drive","dr1v3n-wild","pmndrs-racing","open-golf","astray","a-driving-game-where-actually-your-car-is-the-worst"].forEach(id=>copyTile(id,document.getElementById("three-shelf")));
-  ["ghosted","the-curse-of-13-cats"].forEach(id=>copyTile(id,document.getElementById("spooky-shelf")));
-  ["co-op-platformer","splat-paddlers"].forEach(id=>copyTile(id,document.getElementById("two-shelf")));
-  document.getElementById("reload-game").onclick=()=>{if(activeGame)frame.src=activeGame.src};
-  filterGames();
+  const cats = document.getElementById("categories");
+  const categoryNames = ["All", "3D", "Rhythm", "Spooky", "Two player", "Racing", "Adventure", "Puzzle"];
+  categoryNames.forEach(name => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(name === category));
+    b.onclick = () => {
+      category = name;
+      [...cats.children].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+      filterGames();
+    };
+    cats.appendChild(b);
+  });
+
+  function matchesCategory(g) {
+    if (category === "All") return true;
+    if (category === "3D") return /3d/i.test(g.genre);
+    if (category === "Two player") return /two.player/i.test(g.genre);
+    if (category === "Racing") return /racing|driving/i.test(g.genre);
+    if (category === "Spooky") return /spooky|horror/i.test(g.genre);
+    if (category === "Rhythm") return /rhythm/i.test(g.genre);
+    return g.genre.toLowerCase().includes(category.toLowerCase());
+  }
+
+  function filterGames() {
+    const q = document.getElementById("game-search").value.trim().toLowerCase();
+    let count = 0;
+    for (const tile of grid.children) {
+      const g = games.find(x => x.id === tile.dataset.gameId);
+      if (!g) continue;
+      const show = matchesCategory(g) && (g.title + " " + g.genre).toLowerCase().includes(q);
+      tile.hidden = !show;
+      if (show) count++;
+    }
+    document.getElementById("catalog-heading").textContent = (category === "All" ? "All games" : category) + " · " + count;
+    document.getElementById("catalog-count").textContent = count + " titles";
+    document.getElementById("empty-games").hidden = count !== 0;
+    document.getElementById("featured-area").hidden = category !== "All" || !!q;
+  }
+
+  document.getElementById("game-search").addEventListener("input", filterGames);
+
+  function copyTile(id, container) {
+    const src = [...grid.children].find(t => t.dataset.gameId === id);
+    const g = games.find(x => x.id === id);
+    if (!src || !g) return;
+    const card = src.cloneNode(true);
+    card.onclick = () => openGame(g);
+    container.appendChild(card);
+  }
+
+  ["drive", "fnf", "fnaf1", "dr1v3n-wild", "pmndrs-racing", "ghosted"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["drive", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
+  ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
+  ["fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
+  ["co-op-platformer", "splat-paddlers"].forEach(id => copyTile(id, document.getElementById("two-shelf")));
+
+  document.querySelectorAll("[data-filter]").forEach(b => {
+    b.onclick = () => {
+      category = b.dataset.filter;
+      [...cats.children].forEach(c => c.setAttribute("aria-pressed", String(c.textContent === category)));
+      filterGames();
+      window.scrollTo(0, 0);
+    };
+  });
+
   function openGame(g) {
-    if(!g)return;
-    activeGame=g;
+    if (!g) return;
+    activeGame = g;
     catalog.hidden = true;
     gameView.hidden = false;
     titleEl.textContent = g.title;
-    creditEl.textContent = g.credit;
-    linkEl.href = g.link;
+    creditEl.textContent = g.credit || "";
     noteEl.textContent = g.note || "";
     noteEl.hidden = !g.note;
-    frame.title=g.title;
     frame.src = g.src;
     window.scrollTo(0, 0);
   }
@@ -255,26 +286,17 @@
 
   document.getElementById("back-home").onclick = home;
   document.getElementById("nav-home").onclick = home;
+  document.getElementById("reload-game").onclick = () => { if (activeGame) frame.src = activeGame.src; };
 
   document.getElementById("fullscreen-btn").onclick = async () => {
     const player = document.getElementById("game-player");
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (player.requestFullscreen) await player.requestFullscreen();
-      else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
-    } catch(e) {}
+    } catch (e) {}
   };
 
-  const devPanel=document.getElementById("dev-panel"),devPin=document.getElementById("dev-pin"),devLock=document.getElementById("dev-lock"),devTools=document.getElementById("dev-tools"),devMsg=document.getElementById("dev-message");let devTimer;
-  document.addEventListener("keydown",e=>{if(e.key==="\\"&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();devPanel.hidden=!devPanel.hidden;if(!devPanel.hidden&&!devLock.hidden)devPin.focus()}if(e.key==="Escape"&&!devPanel.hidden)devPanel.hidden=true});
-  document.getElementById("dev-close").onclick=()=>devPanel.hidden=true;
-  devLock.onsubmit=e=>{e.preventDefault();if(devPin.value==="9283"){devPin.value="";devLock.hidden=true;devTools.hidden=false}else{document.getElementById("dev-error").textContent="Incorrect demo PIN.";devPin.value=""}};
-  document.getElementById("dev-accent").onchange=e=>document.body.style.setProperty("--accent",e.target.value);
-  document.getElementById("dev-size").onclick=()=>document.body.classList.toggle("dev-large");
-  document.getElementById("dev-preview").onclick=()=>{clearTimeout(devTimer);devMsg.hidden=false;devTimer=setTimeout(()=>devMsg.hidden=true,3500)};
-  document.getElementById("dev-drive").onclick=()=>{devPanel.hidden=true;const g=games.find(x=>x.id==="drive");if(g)openGame(g)};
-  document.getElementById("dev-reset").onclick=()=>{document.body.style.removeProperty("--accent");document.body.classList.remove("dev-large");document.getElementById("dev-accent").value="#f4a261";devMsg.hidden=true};
-  const devGameSelect=document.getElementById("dev-game-select");if(devGameSelect){for(const g of games){const opt=document.createElement("option");opt.value=g.id;opt.textContent=g.title;devGameSelect.appendChild(opt)}document.getElementById("dev-apply-game").onclick=()=>{const g=games.find(x=>x.id===devGameSelect.value);if(g){devPanel.hidden=true;openGame(g)}}}
+  filterGames();
 </script>
 </body>
 </html>
