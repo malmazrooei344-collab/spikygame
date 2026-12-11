@@ -155,6 +155,7 @@
     { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/" },
 
     // Rhythm + Fan FNAF
+    { id: "hello-neighbor-fan", title: "Hello Neighbor (3D Fan Game)", genre: "Spooky · 3D · Adventure", src: "https://scratch.mit.edu/projects/1066488405/embed", credit: "BetaMan55 / Scratch · unofficial fan game, based on griffpatch’s 3D maze", cover: "https://uploads.scratch.mit.edu/get_image/project/1066488405_480x360.png", note: "Fan-made maze recreation, not the original commercial game." },
     { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (free on Newgrounds)", note: "Official free version. Some browsers block the iframe — open the credit link if needed." },
     { id: "fnaf1", title: "FNAF 1 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/1/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
     { id: "fnaf2", title: "FNAF 2 (Fan Port)", emoji: "🐻", genre: "Spooky · Horror", src: "https://irv77.github.io/hd_fnaf/2/", credit: "Fan port by irv77 — NOT official", note: "Unofficial fan recreation." },
@@ -246,10 +247,10 @@
     container.appendChild(card);
   }
 
-  ["drive", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
-  ["fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
+  ["drive", "hello-neighbor-fan", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["hello-neighbor-fan", "fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
-  ["drive", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
+  ["drive", "hello-neighbor-fan", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
