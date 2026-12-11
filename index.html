@@ -205,7 +205,7 @@
     </section>
   </main>
 
-  <footer>SpikyGame — independent project. Cuphead, Bendy, Hello Neighbor and FNAF fan games are unofficial. Original games belong to their respective creators.</footer>
+  <footer>SpikyGame — independent project. Bendy, Hello Neighbor and FNAF fan games are unofficial. Original games belong to their respective creators.</footer>
 
 <script>
   const games = [
@@ -225,7 +225,6 @@
     { id: "the-way-of-the-dodo", title: "The Way of the Dodo", genre: "Adventure · Platformer", credit: "Jesper Rasmussen / js13kGames", src: "https://play.js13kgames.com/the-way-of-the-dodo/" },
 
     // Rhythm + Fan FNAF
-    { id: "cuphead-fan", title: "Cuphead: Cupooie (Fan Game)", genre: "Arcade · Action", src: "https://scratch.mit.edu/projects/1089180982/embed", credit: "CatMaster165 / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/1089180982_480x360.png", note: "Independent Cuphead-inspired boss battle, not the original commercial game." },
     { id: "bendy-fan", title: "Bendy and the Ink Machine 2D (Fan Game)", genre: "Spooky · Adventure", src: "https://scratch.mit.edu/projects/225355863/embed", credit: "Bendy-the-ink-demon / Scratch", cover: "https://uploads.scratch.mit.edu/get_image/project/225355863_480x360.png", note: "Unofficial 2D fan recreation of Chapter One." },
     { id: "hello-neighbor-fan", title: "Hello Neighbor (3D Fan Game)", genre: "Spooky · 3D · Adventure", src: "https://scratch.mit.edu/projects/1066488405/embed", credit: "BetaMan55 / Scratch · unofficial fan game, based on griffpatch’s 3D maze", cover: "https://uploads.scratch.mit.edu/get_image/project/1066488405_480x360.png", note: "Fan-made maze recreation, not the original commercial game." },
     { id: "fnf", title: "Friday Night Funkin'", emoji: "🎤", genre: "Rhythm", src: "https://www.newgrounds.com/portal/view/770371", credit: "ninjamuffin99 / Funkin' Crew (free on Newgrounds)", note: "Official free version. Some browsers block the iframe — open the credit link if needed." },
@@ -262,7 +261,7 @@
   const palette = {
     fnaf1:["#35271e","#c58a46"],fnaf2:["#222e49","#71bce5"],fnaf3:["#293822","#94b956"],fnaf4:["#301e39","#c38a9e"],
     fnf:["#30204b","#fa77c1"],ghosted:["#20334f","#a9e4e8"],"the-curse-of-13-cats":["#462c3f","#efab68"],
-    "bendy-fan":["#44361e","#e8c16d"],"hello-neighbor-fan":["#394231","#eb9860"],"cuphead-fan":["#513127","#edb96b"]
+    "bendy-fan":["#44361e","#e8c16d"],"hello-neighbor-fan":["#394231","#eb9860"]
   };
   function escapeXml(v) {
     return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -377,7 +376,7 @@
     container.appendChild(makeTile(g));
   }
 
-  ["drive", "cuphead-fan", "bendy-fan", "hello-neighbor-fan", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
+  ["drive", "bendy-fan", "hello-neighbor-fan", "fnf", "fnaf1", "ghosted", "dr1v3n-wild", "pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
   ["bendy-fan", "hello-neighbor-fan", "fnaf1", "fnaf2", "fnaf3", "fnaf4", "ghosted", "the-curse-of-13-cats"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
   ["drive", "hello-neighbor-fan", "dr1v3n-wild", "pmndrs-racing", "open-golf", "astray"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
