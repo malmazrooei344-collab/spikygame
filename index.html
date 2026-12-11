@@ -48,6 +48,11 @@ button,input,select{font:inherit}button{cursor:pointer}.primary{background:#b7f7
 @media(max-width:800px){.hero-art{font-size:180px;right:-35px;opacity:.2}.hero{padding:28px}.hero p,.hero h1{position:relative;z-index:1}}
 @media(max-width:600px){main{padding:16px}.tools{flex-wrap:wrap}.search-label{flex-basis:100%}.tools label:not(.search-label){flex:1}.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game-tile .bg{font-size:42px}.tile-label{font-size:14px}.hero{padding:24px}header{padding:18px 20px}iframe{min-height:300px}.gamebar h1{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.game-tile{padding:0}
+.tile-art{position:absolute;inset:0 0 42px;display:grid;place-items:center;background:radial-gradient(circle at 70% 15%,hsl(var(--hue) 45% 25%),#111724);overflow:hidden}
+.game-art{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.art-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:24px;font-weight:900;line-height:1.1;color:#eef4ff}
+.tile-label{background:linear-gradient(transparent,#111724 32%);padding-top:20px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -84,26 +89,27 @@ button,input,select{font:inherit}button{cursor:pointer}.primary{background:#b7f7
 
 <script>
   // ====================== GAMES LIST ======================
-  // Add more games here easily. Keep src working.
+  // Add games with a verified image URL and playable src. Artwork remains hosted by its source.
+  // Classic-game cover images identify the title; embedded versions may look different.
   const games = [
     // Fancade (limited)
-    { id: "drive", title: "Drive Mad", emoji: "🚗", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
-    { id: "roper", title: "Roper", emoji: "🪢", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
-    { id: "oddbot", title: "Odd Bot", emoji: "🤖", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
+    { id: "drive", title: "Drive Mad", image: "https://www.fancade.com/images/5F084A0BCE06B710.jpg", genre: "Driving", src: "https://play.fancade.com/5F084A0BCE06B710", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5F084A0BCE06B710" },
+    { id: "roper", title: "Roper", image: "https://www.fancade.com/images/5EA3060C267794F9.jpg", genre: "Platformer", src: "https://play.fancade.com/5EA3060C267794F9", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5EA3060C267794F9" },
+    { id: "oddbot", title: "Odd Bot", image: "https://www.fancade.com/images/5D01F70D3373F2DD.jpg", genre: "Puzzle", src: "https://play.fancade.com/5D01F70D3373F2DD", credit: "Martin Magni / Fancade", link: "https://play.fancade.com/5D01F70D3373F2DD" },
 
     // Other companies / sources
-    { id: "bitlife", title: "BitLife", emoji: "👶", genre: "Life Sim", src: "https://sciencemathedu.github.io/bitlife/", credit: "Unofficial web version", link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife", note: "Unofficial browser version of BitLife" },
-    { id: "snake", title: "Snake", emoji: "🐍", genre: "Arcade", src: "https://gamezipper.com/snake/", credit: "GameZipper", link: "https://gamezipper.com/snake/" },
-    { id: "2048", title: "2048", emoji: "🔢", genre: "Puzzle", src: "https://gamezipper.com/2048/", credit: "GameZipper", link: "https://gamezipper.com/2048/" },
-    { id: "tetris", title: "Tetris", emoji: "🧱", genre: "Puzzle", src: "https://gamezipper.com/tetris/", credit: "GameZipper", link: "https://gamezipper.com/tetris/" },
-    { id: "slope", title: "Slope", emoji: "⛷️", genre: "Endless", src: "https://gamezipper.com/slope/", credit: "GameZipper", link: "https://gamezipper.com/slope/" },
-    { id: "flappy", title: "Flappy Bird", emoji: "🐦", genre: "Arcade", src: "https://gamezipper.com/flappy-wings/", credit: "GameZipper", link: "https://gamezipper.com/flappy-wings/" },
-    { id: "breakout", title: "Breakout", emoji: "🏓", genre: "Arcade", src: "https://gamezipper.com/breakout/", credit: "GameZipper", link: "https://gamezipper.com/breakout/" },
-    { id: "minesweeper", title: "Minesweeper", emoji: "💣", genre: "Puzzle", src: "https://gamezipper.com/minesweeper/", credit: "GameZipper", link: "https://gamezipper.com/minesweeper/" },
-    { id: "pacman", title: "Pac-Man", emoji: "👻", genre: "Arcade", src: "https://gamezipper.com/pacman/", credit: "GameZipper", link: "https://gamezipper.com/pacman/" },
-    { id: "pong", title: "Pong", emoji: "🎾", genre: "Classic", src: "https://gamezipper.com/pong/", credit: "GameZipper", link: "https://gamezipper.com/pong/" },
-    { id: "sudoku", title: "Sudoku", emoji: "9️⃣", genre: "Puzzle", src: "https://gamezipper.com/sudoku/", credit: "GameZipper", link: "https://gamezipper.com/sudoku/" },
-    { id: "chess", title: "Chess", emoji: "♟️", genre: "Strategy", src: "https://gamezipper.com/chess/", credit: "GameZipper", link: "https://gamezipper.com/chess/" },
+    { id: "bitlife", title: "BitLife", image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/48/3f/32/483f321a-1247-f321-e9d6-16cf60da642a/Placeholder.mill/1024x1024wd.png", genre: "Life Sim", src: "https://sciencemathedu.github.io/bitlife/", credit: "Unofficial web version", link: "https://play.google.com/store/apps/details?id=com.candywriter.bitlife", note: "Unofficial browser version of BitLife" },
+    { id: "snake", title: "Snake", image: "https://snake.game/assets/og-image.png", genre: "Arcade", src: "https://gamezipper.com/snake/", credit: "GameZipper", link: "https://gamezipper.com/snake/" },
+    { id: "2048", title: "2048", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,width=600,height=450,fit=contain,f=auto/cb8c967c-4a78-4ffa-8506-cbac69746f4f/2048-logo.png", genre: "Puzzle", src: "https://gamezipper.com/2048/", credit: "GameZipper", link: "https://gamezipper.com/2048/" },
+    { id: "tetris", title: "Tetris", image: "https://imgjapan.com/wp-content/uploads/2020/11/tetris.jpg", genre: "Puzzle", src: "https://gamezipper.com/tetris/", credit: "GameZipper", link: "https://gamezipper.com/tetris/" },
+    { id: "slope", title: "Slope", image: "https://www.slope-2.net/wp-content/uploads/thumbs/custom/S/slope.webp", genre: "Endless", src: "https://gamezipper.com/slope/", credit: "GameZipper", link: "https://gamezipper.com/slope/" },
+    { id: "flappy", title: "Flappy Bird", image: "https://love2dev.com/img/flappy-bird-hero-1240x1240.png", genre: "Arcade", src: "https://gamezipper.com/flappy-wings/", credit: "GameZipper", link: "https://gamezipper.com/flappy-wings/" },
+    { id: "breakout", title: "Breakout", image: "https://www.atari.com.au/images/tile-breakout.jpg", genre: "Arcade", src: "https://gamezipper.com/breakout/", credit: "GameZipper", link: "https://gamezipper.com/breakout/" },
+    { id: "minesweeper", title: "Minesweeper", image: "https://tabatu.com/thumbnails/minesweeper.jpg", genre: "Puzzle", src: "https://gamezipper.com/minesweeper/", credit: "GameZipper", link: "https://gamezipper.com/minesweeper/" },
+    { id: "pacman", title: "Pac-Man", image: "https://us-east-1-bandai.graphassets.com/AXzioIclSWilEjFtsMJPwz/BA13ReRbSXSZF0fmKGwW", genre: "Arcade", src: "https://gamezipper.com/pacman/", credit: "GameZipper", link: "https://gamezipper.com/pacman/" },
+    { id: "pong", title: "Pong", image: "https://bitvint.com/cdn/shop/files/Pong_Arcade_Classic_Atari_1972_Original_Game.jpg?v=1736891186&width=1732", genre: "Classic", src: "https://gamezipper.com/pong/", credit: "GameZipper", link: "https://gamezipper.com/pong/" },
+    { id: "sudoku", title: "Sudoku", image: "https://img.poki-cdn.com/cdn-cgi/image/q=78,width=600,height=450,fit=contain,f=auto/fde33f9b7a0e003608c30f07e47bb4a4/sudoku-logo.png", genre: "Puzzle", src: "https://gamezipper.com/sudoku/", credit: "GameZipper", link: "https://gamezipper.com/sudoku/" },
+    { id: "chess", title: "Chess", image: "https://images.crazygames.com/games/2-player-chess/cover-1617907313379.png?auto=format%2Ccompress&fit=crop&h=450&w=600", genre: "Strategy", src: "https://gamezipper.com/chess/", credit: "GameZipper", link: "https://gamezipper.com/chess/" },
   ];
 
   // ====================== RENDER ======================
@@ -139,7 +145,19 @@ button,input,select{font:inherit}button{cursor:pointer}.primary{background:#b7f7
     shown.forEach(g => {
       const card = document.createElement("div"); card.className = "card";
       const btn = document.createElement("button"); btn.className = "game-tile"; btn.style.setProperty("--hue", String(190 + games.indexOf(g) * 27));
-      btn.innerHTML = '<span class="bg" aria-hidden="true">' + g.emoji + '</span><span class="tile-label">' + g.title + '<small>' + g.genre + '</small></span>';
+      const art = document.createElement("span"); art.className = "tile-art";
+      const fallback = document.createElement("span"); fallback.className = "art-fallback";
+      fallback.textContent = g.title; fallback.setAttribute("aria-hidden", "true");
+      const image = document.createElement("img"); image.className = "game-art";
+      image.alt = ""; image.loading = "lazy"; image.decoding = "async";
+      image.referrerPolicy = "no-referrer";
+      image.onload = () => { fallback.hidden = true; };
+      image.onerror = () => { image.hidden = true; fallback.hidden = false; };
+      image.src = g.image;
+      art.append(fallback, image);
+      const label = document.createElement("span"); label.className = "tile-label"; label.textContent = g.title;
+      const genreLabel = document.createElement("small"); genreLabel.textContent = g.genre; label.appendChild(genreLabel);
+      btn.append(art, label);
       btn.setAttribute("aria-label", "Play " + g.title); btn.onclick = () => openGame(g);
       const favorite = document.createElement("button"); favorite.className = "favorite"; favorite.textContent = favorites.has(g.id) ? "♥" : "♡";
       favorite.setAttribute("aria-label", "Favorite " + g.title); favorite.setAttribute("aria-pressed", String(favorites.has(g.id)));
