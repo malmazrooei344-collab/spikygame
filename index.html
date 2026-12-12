@@ -193,6 +193,15 @@
       .shelf-caption{font-size:10px}
     }
     @media(max-width:360px){.brand-mark{display:none}.feature-intro{grid-template-columns:1fr}.hero-art .game-tile .cover-art{aspect-ratio:16/10}}
+    /* Mobile immersive player: fit the visible viewport in either orientation. */
+    #game-player.viewport-fullscreen{box-sizing:border-box;overflow:hidden;display:block;max-width:none;max-height:none;background:#000}
+    #game-player.viewport-fullscreen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;max-width:none;flex:none}
+    #game-player:fullscreen{display:block;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+    #game-player:fullscreen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;flex:none}
+    #game-player:-webkit-full-screen{display:block;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+    #game-player:-webkit-full-screen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;flex:none}
+    #exit-expanded{position:absolute;top:calc(5px + env(safe-area-inset-top,0px));right:calc(5px + env(safe-area-inset-right,0px));z-index:10;margin:0;min-width:44px;min-height:44px;padding:7px 10px;background:rgba(32,42,35,.92);border-radius:9px;color:var(--text);font-size:12px;font-weight:700;touch-action:manipulation}
+    html.player-expanded,body.player-expanded{overflow:hidden;overscroll-behavior:none}
   </style>
 </head>
 <body>
@@ -265,7 +274,7 @@
       <p id="mobile-hint" aria-live="polite"></p>
       <div class="player" id="game-player">
         <iframe id="game-frame" title="Game player" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock" allow="fullscreen; gamepad" allowfullscreen></iframe>
-        <button type="button" id="exit-expanded" aria-label="Exit expanded game">Exit full screen</button>
+        <button type="button" id="exit-expanded" aria-label="Exit full screen">↙ Exit</button>
       </div>
       <div class="bar">
         <span id="game-credit"></span>
@@ -501,6 +510,7 @@
     frame.title = g.title + " game player";
     frame.src = g.src;
     window.scrollTo(0, 0);
+    if (isMobilePlayer()) enterGameFullscreen();
   }
 
   function home() {
@@ -525,6 +535,9 @@
 
   const player = document.getElementById("game-player");
   const fullButton = document.getElementById("fullscreen-btn");
+  function isMobilePlayer() {
+    return window.matchMedia("(pointer:coarse)").matches || (navigator.maxTouchPoints > 0 && window.matchMedia("(max-width: 1100px)").matches);
+  }
   function nativeFullscreen() {
     return document.fullscreenElement || document.webkitFullscreenElement;
   }
@@ -550,42 +563,46 @@
     if (on) syncVisualViewport();
     player.classList.toggle("viewport-fullscreen", on);
     document.body.classList.toggle("player-expanded", on);
+    document.documentElement.classList.toggle("player-expanded", on);
     updateFullscreenLabel();
   }
-  fullButton.onclick = async () => {
-    if (player.classList.contains("viewport-fullscreen")) {
-      expandedMode(false);
-      return;
-    }
-    if (nativeFullscreen()) {
-      const exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) await exit.call(document);
-      return;
-    }
-    if (window.matchMedia("(pointer:coarse)").matches) {
-      expandedMode(true);
-      return;
-    }
+  async function enterGameFullscreen() {
+    if (nativeFullscreen() || player.classList.contains("viewport-fullscreen")) return;
     const request = player.requestFullscreen || player.webkitRequestFullscreen;
-    if (!request) {
+    // Expand immediately on touch devices, even when iOS does not support
+    // element fullscreen. Native fullscreen can take over when available.
+    if (isMobilePlayer()) expandedMode(true);
+    if (!request || document.fullscreenEnabled === false) {
       expandedMode(true);
       return;
     }
     try {
       await request.call(player);
+      if (nativeFullscreen()) expandedMode(false);
+      else if (!player.classList.contains("viewport-fullscreen")) expandedMode(true);
     } catch (e) {
       expandedMode(true);
     }
     updateFullscreenLabel();
-  };
-  document.getElementById("exit-expanded").onclick = async () => {
+  }
+  async function leaveGameFullscreen() {
     if (nativeFullscreen()) {
       const exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) await exit.call(document);
-    } else expandedMode(false);
-  };
-  document.addEventListener("fullscreenchange", updateFullscreenLabel);
-  document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
+      if (exit) {
+        try { await exit.call(document); } catch (e) {}
+      }
+    }
+    expandedMode(false);
+  }
+  fullButton.onclick = () => nativeFullscreen() || player.classList.contains("viewport-fullscreen")
+    ? leaveGameFullscreen() : enterGameFullscreen();
+  document.getElementById("exit-expanded").onclick = leaveGameFullscreen;
+  function onFullscreenChange() {
+    if (nativeFullscreen() === player) expandedMode(false);
+    updateFullscreenLabel();
+  }
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && player.classList.contains("viewport-fullscreen")) expandedMode(false);
   });
