@@ -233,6 +233,9 @@
         <div class="shelf-head"><h2>Mobile classics</h2><button type="button" data-filter="Mobile">View all</button></div>
         <div class="shelf" id="mobile-classics"></div>
 
+        <div class="shelf-head"><h2>Multiplayer</h2><button type="button" data-filter="Two player">View all</button></div>
+        <div class="shelf" id="multiplayer-shelf"></div>
+
         <div class="shelf-head"><h2>New additions</h2><button type="button" data-filter="New">View all</button></div>
         <div class="shelf" id="new-shelf"></div>
 
@@ -329,6 +332,11 @@
     {"id":"fixel","title":"Fixel","genre":"Puzzle","src":"https://play.fancade.com/5D01F6B5940D6100","cover":"https://fancade.com/images/5D01F6B5940D6100.jpg","credit":"Martin Magni / Fancade"},
     {"id":"ditto","title":"Ditto","genre":"Puzzle · Adventure","src":"https://play.fancade.com/5D01F6D05B05C161","cover":"https://fancade.com/images/5D01F6D05B05C161.jpg","credit":"Martin Magni / Fancade"},
     {"id":"duo-cubes","title":"Duo Cubes","genre":"Arcade","src":"https://play.fancade.com/6292AFCABD0C7BCA","cover":"https://fancade.com/images/6292AFCABD0C7BCA.jpg","credit":"Orangy / Fancade"},
+    // Multiplayer browser ports and remakes
+    {"id":"bombermaaan","title":"Bombermaaan","genre":"Arcade · Two player · Multiplayer","src":"https://midzer.de/wasm/bombermaaan/","credit":"Thibaut Tollemer and contributors / midzer web port (GPL-3.0)","cover":"https://raw.githubusercontent.com/billyaraujo/bombermaaan/master/screenshots/ss02.png","note":"Local multiplayer: up to five player control configurations. Keyboard or gamepads recommended."},
+    {"id":"pikachu-volleyball","title":"Pikachu Volleyball (Web Remake)","genre":"Sports · Two player","src":"https://gorisanson.github.io/pikachu-volleyball/en/","credit":"Kyutae Lee / gorisanson — unofficial JavaScript remake","cover":"https://raw.githubusercontent.com/gorisanson/pikachu-volleyball/main/src/resources/assets/images/IDI_PIKAICON-1_gap_filled_192.png","note":"Two players on the same keyboard. The original creator's site may show a dismissible embed notice."},
+    {"id":"slime-volleyball","title":"Slime Volleyball (Remake)","genre":"Sports · Two player","src":"https://patwey.github.io/slime-volleyball/","credit":"Patrick Wey / patwey","cover":"https://g.recordit.co/lNaoN5RmN8.gif","note":"Local two-player remake of the classic browser game; keyboard required."},
+    {"id":"multihero-web","title":"MultiHero (Web Port)","genre":"Arcade · Multiplayer · Two player","src":"https://richardyusan.github.io/multihero-web/","credit":"mhman / richardyusan web port","cover":"https://raw.githubusercontent.com/richardyusan/multihero-web/main/docs/screenshots/gameplay.png","note":"Online multiplayer for up to four players. Use private rooms with friends. Keyboard, controller or touch; external game server required."},
   ];
 
   const grid = document.getElementById("grid");
@@ -340,7 +348,7 @@
   const noteEl = document.getElementById("game-note");
   let activeGame = null;
   let category = "All";
-  const touchFirst = new Set(["drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
+  const touchFirst = new Set(["drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes","multihero-web"]);
   let catalogScroll = 0;
 
 
@@ -418,13 +426,13 @@
     cats.appendChild(b);
   });
 
-  const recentlyAdded = new Set(["gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
+  const recentlyAdded = new Set(["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
   function matchesCategory(g) {
     if (category === "New") return recentlyAdded.has(g.id);
     if (category === "All") return true;
     if (category === "Mobile") return touchFirst.has(g.id);
     if (category === "3D") return /3d/i.test(g.genre);
-    if (category === "Two player") return /two.player/i.test(g.genre);
+    if (category === "Two player") return /two.player|multiplayer/i.test(g.genre);
     if (category === "Racing") return /racing|driving/i.test(g.genre);
     if (category === "Spooky") return /spooky|horror/i.test(g.genre);
     if (category === "Rhythm") return /rhythm/i.test(g.genre);
@@ -463,7 +471,9 @@
 
   ["floppy-bird","2048","gobble","stacktris","wall-of-doom","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("mobile-classics")));
 
-  ["gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
+  ["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
+
+  ["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web"].forEach(id => copyTile(id, document.getElementById("multiplayer-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
