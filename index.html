@@ -202,6 +202,10 @@
     #game-player:-webkit-full-screen #game-frame{display:block;width:100%;height:100%;min-height:0;max-height:none;flex:none}
     #exit-expanded{position:absolute;top:calc(5px + env(safe-area-inset-top,0px));right:calc(5px + env(safe-area-inset-right,0px));z-index:10;margin:0;min-width:44px;min-height:44px;padding:7px 10px;background:rgba(32,42,35,.92);border-radius:9px;color:var(--text);font-size:12px;font-weight:700;touch-action:manipulation}
     html.player-expanded,body.player-expanded{overflow:hidden;overscroll-behavior:none}
+    .title-fallback{font-size:clamp(13px,2vw,18px);font-weight:700;text-align:center;padding:14px;color:var(--text);line-height:1.25;overflow-wrap:anywhere}
+    #surprise-me{margin-top:8px}
+    #open-external{display:inline-flex;align-items:center;text-decoration:none}
+    .bar>div{flex-wrap:wrap}
   </style>
 </head>
 <body>
@@ -219,6 +223,7 @@
       <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" stroke-linejoin="round" stroke-linecap="round"/></svg>
       Home
     </button>
+    <button id="surprise-me" type="button">Surprise me</button>
   </aside>
 
   <main>
@@ -247,6 +252,9 @@
 
         <div class="shelf-head"><h2>New additions</h2><button type="button" data-filter="New">View all</button></div>
         <div class="shelf" id="new-shelf"></div>
+
+        <div class="shelf-head"><h2>Fan ports &amp; remakes</h2><button type="button" data-filter="Fan games">View all</button></div>
+        <div class="shelf" id="fan-shelf"></div>
 
         <div class="shelf-head"><h2>Spooky / Horror</h2><button type="button" data-filter="Spooky">View all</button></div>
         <div class="shelf" id="spooky-shelf"></div>
@@ -280,6 +288,7 @@
         <span id="game-credit"></span>
         <div style="display:flex;gap:8px">
           <button class="fullscreen-btn" id="fullscreen-btn">⛶ Full screen</button>
+          <a class="back" id="open-external" target="_blank" rel="noopener noreferrer">Open in new tab</a>
           <button class="back" id="reload-game" type="button">Reload</button>
         </div>
       </div>
@@ -287,7 +296,7 @@
     </section>
   </main>
 
-  <footer>SpikyGame — independent project. Cuphead, Bendy, Hello Neighbor and FNAF fan games are unofficial. Original games belong to their respective creators.</footer>
+  <footer>SpikyGame — independent project. Cuphead, Bendy, Hello Neighbor and FNAF fan games are unofficial. Original games belong to their respective creators. Minecraft, Mario, Pac-Man, Tetris and Geometry Dash fan projects are unofficial.</footer>
 
 <script>
   const games = [
@@ -347,6 +356,22 @@
     {"id":"slime-volleyball","title":"Slime Volleyball (Remake)","genre":"Sports · Two player","src":"https://patwey.github.io/slime-volleyball/","credit":"Patrick Wey / patwey","cover":"https://g.recordit.co/lNaoN5RmN8.gif","note":"Local two-player remake of the classic browser game; keyboard required."},
     {"id":"multihero-web","title":"MultiHero (Web Port)","genre":"Arcade · Multiplayer · Two player","src":"https://richardyusan.github.io/multihero-web/","credit":"mhman / richardyusan web port","cover":"https://raw.githubusercontent.com/richardyusan/multihero-web/main/docs/screenshots/gameplay.png","note":"Online multiplayer for up to four players. Use private rooms with friends. Keyboard, controller or touch; external game server required."},
     {"id":"spiky-life","title":"Spiky Life","genre":"Simulation · Mobile · Original","src":"spiky-life.html","credit":"SpikyGame original","note":"Make choices, explore careers, and follow your life story. Progress resets if you reload the game.","cover":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%2327332b%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22220%22%20font-size%3D%22120%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%82%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22350%22%20font-size%3D%2274%22%20fill%3D%22%23f2f1e8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ESpiky%20Life%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22405%22%20font-size%3D%2226%22%20fill%3D%22%23f4a261%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3ESPIKYGAME%20ORIGINAL%3C%2Ftext%3E%3C%2Fsvg%3E"},
+    // Fan games add-on v2
+    {"id":"paper-minecraft","title":"Paper Minecraft","genre":"Adventure · Platformer · Fan game","src":"https://scratch.mit.edu/projects/10128407/embed","credit":"griffpatch / Scratch","note":"2D block-building fan game. Keyboard and mouse.","cover":"https://uploads.scratch.mit.edu/get_image/project/10128407_480x360.png"},
+    {"id":"paper-mc-updated","title":"Paper Minecraft: Updated","genre":"Adventure · Platformer · Fan game","src":"https://scratch.mit.edu/projects/939797017/embed","credit":"Scratch community, based on griffpatch","note":"Unofficial community variant.","cover":"https://uploads.scratch.mit.edu/get_image/project/939797017_480x360.png"},
+    {"id":"netcraft","title":"NetCraft (Minecraft-style)","genre":"Sandbox · 3D · Fan game","src":"https://satoshinm.github.io/NetCraft/","credit":"satoshinm, based on Craft by Michael Fogleman","note":"3D block building. Keyboard and mouse."},
+    {"id":"smb-remastered","title":"Super Mario For Scratch Remastered","genre":"Platformer · Fan game","src":"https://scratch.mit.edu/projects/389907045/embed","credit":"Brad-Games / Scratch","note":"Unofficial fan game.","cover":"https://uploads.scratch.mit.edu/get_image/project/389907045_480x360.png"},
+    {"id":"smb-2d","title":"Super Mario 2D Adventure","genre":"Platformer · Fan game","src":"https://scratch.mit.edu/projects/622481386/embed","credit":"Scratch fan project","note":"Unofficial fan game.","cover":"https://uploads.scratch.mit.edu/get_image/project/622481386_480x360.png"},
+    {"id":"smb3-remake","title":"Super Mario Bros. 3 Remake","genre":"Platformer · Fan game","src":"https://scratch.mit.edu/projects/677145387/embed","credit":"Scratch fan project","note":"Unofficial Scratch remake.","cover":"https://uploads.scratch.mit.edu/get_image/project/677145387_480x360.png"},
+    {"id":"gd-scratch","title":"Geometry Dash (Scratch Edition)","genre":"Arcade · Rhythm · Fan game","src":"https://scratch.mit.edu/projects/874788911/embed","credit":"Scratch community","note":"Click, tap or press Space to jump.","cover":"https://uploads.scratch.mit.edu/get_image/project/874788911_480x360.png"},
+    {"id":"fnaf-scratch","title":"FNAF Remake (Scratch)","genre":"Spooky · Horror · Fan game","src":"https://scratch.mit.edu/projects/719161884/embed","credit":"ConfusedCreations / Scratch","note":"Unofficial fan project.","cover":"https://uploads.scratch.mit.edu/get_image/project/719161884_480x360.png"},
+    {"id":"pacman-tribute","title":"Pac-Man (Web Remake)","genre":"Arcade · Retro · Fan game","src":"https://masonicgit.github.io/pacman/","credit":"Shaun Williams / masonicGIT","note":"Unofficial remake. Arrow keys."},
+    {"id":"pacman-harto","title":"Pac-Man (HTML5 Clone)","genre":"Arcade · Retro · Fan game","src":"https://harto.github.io/pacman/","credit":"harto","note":"Unofficial remake."},
+    {"id":"ms-pacman","title":"Ms. Pac-Man (jsPacman)","genre":"Arcade · Retro · Fan game","src":"https://pacman.js.org/","credit":"8tentaculos","note":"Unofficial remake."},
+    {"id":"andromeda","title":"Andromeda Invaders","genre":"Arcade · Space · Fan game","src":"https://susam.github.io/invaders.html","credit":"susam","note":"Space arcade game with touch controls."},
+    {"id":"react-tetris","title":"Tetris (React Remake)","genre":"Puzzle · Arcade · Fan game","src":"https://chvin.github.io/react-tetris/?lan=en","credit":"chvin","note":"Unofficial block puzzle remake."},
+    {"id":"clumsy-bird","title":"Clumsy Bird (Flappy Remake)","genre":"Arcade · Mobile · Fan game","src":"https://ellisonleao.github.io/clumsy-bird/","credit":"Ellison Leão","note":"Tap or click to flap."},
+    {"id":"tower-game","title":"Tower Game (Tower Bloxx Remake)","genre":"Arcade · Puzzle · Fan game","src":"https://iamkun.github.io/tower_game/","credit":"iamkun","note":"Tap or click to stack blocks."},
   ];
 
   const grid = document.getElementById("grid");
@@ -358,7 +383,7 @@
   const noteEl = document.getElementById("game-note");
   let activeGame = null;
   let category = "All";
-  const touchFirst = new Set(["spiky-life","drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes","multihero-web"]);
+  const touchFirst = new Set(["spiky-life","drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes","multihero-web","gd-scratch","clumsy-bird","tower-game","andromeda"]);
   let catalogScroll = 0;
 
 
@@ -373,7 +398,6 @@
     roper: "https://doodlejump-2.io/data/image/game/roper/roper.png",
     oddbot: "https://imgk.gombis.com/i/odd-bot-fancade/20230314053526/8c6b31423171baa5b4777a87aed836fe.png?fit=crop&format=jpg&height=630&metadata=none&quality=90&width=1200"
   };
-  const failedArtwork = new Set();
   function makeTile(g) {
     const btn = document.createElement("button");
     btn.className = "game-tile";
@@ -387,16 +411,20 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => {
+    const showTitle = () => {
       img.onerror = null;
-      failedArtwork.add(g.id);
-      document.querySelectorAll(".game-tile").forEach(tile => {
-        if (tile.dataset.gameId === g.id) tile.hidden = true;
-      });
-      filterGames();
+      img.remove();
+      const fallback = document.createElement("span");
+      fallback.className = "title-fallback";
+      fallback.textContent = g.title;
+      art.prepend(fallback);
     };
-    img.src = artwork[g.id] || g.cover;
-    art.appendChild(img);
+    const cover = artwork[g.id] || g.cover;
+    if (cover) {
+      img.onerror = showTitle;
+      art.appendChild(img);
+      img.src = cover;
+    } else showTitle();
     if (touchFirst.has(g.id)) {
       const badge = document.createElement("span");
       badge.className = "touch-badge";
@@ -411,7 +439,7 @@
     label.appendChild(genre);
     btn.append(art,label);
     btn.onclick = () => openGame(g);
-    btn.hidden = failedArtwork.has(g.id);
+    btn.hidden = false;
     return btn;
   }
   games.forEach(g => grid.appendChild(makeTile(g)));
@@ -422,7 +450,7 @@
   }
 
   const cats = document.getElementById("categories");
-  const categoryNames = ["All", "New", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer", "Simulation"];
+  const categoryNames = ["All", "New", "Fan games", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer", "Simulation"];
   categoryNames.forEach(name => {
     const b = document.createElement("button");
     b.textContent = name;
@@ -436,8 +464,10 @@
     cats.appendChild(b);
   });
 
-  const recentlyAdded = new Set(["spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
+  const recentlyAdded = new Set(["paper-minecraft","paper-mc-updated","netcraft","smb-remastered","smb-2d","smb3-remake","gd-scratch","fnaf-scratch","pacman-tribute","pacman-harto","ms-pacman","andromeda","react-tetris","clumsy-bird","tower-game","spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
+  const fanGames = new Set(["paper-minecraft","paper-mc-updated","netcraft","smb-remastered","smb-2d","smb3-remake","gd-scratch","fnaf-scratch","pacman-tribute","pacman-harto","ms-pacman","andromeda","react-tetris","clumsy-bird","tower-game","cuphead-fan","cuphead-wally","bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","floppy-bird","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web"]);
   function matchesCategory(g) {
+    if (category === "Fan games") return fanGames.has(g.id);
     if (category === "New") return recentlyAdded.has(g.id);
     if (category === "All") return true;
     if (category === "Mobile") return touchFirst.has(g.id);
@@ -455,7 +485,7 @@
     for (const tile of grid.children) {
       const g = games.find(x => x.id === tile.dataset.gameId);
       if (!g) continue;
-      const show = !failedArtwork.has(g.id) && matchesCategory(g) && (g.title + " " + g.genre).toLowerCase().includes(q);
+      const show = matchesCategory(g) && (g.title + " " + g.genre).toLowerCase().includes(q);
       tile.hidden = !show;
       if (show) count++;
     }
@@ -475,15 +505,17 @@
   }
 
   ["drive","floppy-bird","2048","monster-tracks","dino-bros","hexgl","cuphead-wally","cuphead-fan","bendy-fan","hello-neighbor-fan","fnf","fnaf1","dr1v3n-wild","pmndrs-racing"].forEach(id => copyTile(id, document.getElementById("spotlight")));
-  ["bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
-  ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
+  ["bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","fnaf-scratch"].forEach(id => copyTile(id, document.getElementById("spooky-shelf")));
+  ["fnf","gd-scratch"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
   ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing","monster-tracks","hexgl","roller","wall-of-doom","drive-classic","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
-  ["spiky-life","floppy-bird","2048","gobble","stacktris","wall-of-doom","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("mobile-classics")));
+  ["spiky-life","floppy-bird","2048","gobble","stacktris","wall-of-doom","ditto","duo-cubes","gd-scratch","clumsy-bird","tower-game","andromeda"].forEach(id => copyTile(id, document.getElementById("mobile-classics")));
 
-  ["spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
+  ["paper-minecraft","paper-mc-updated","netcraft","smb-remastered","smb-2d","smb3-remake","gd-scratch","fnaf-scratch","pacman-tribute","pacman-harto","ms-pacman","andromeda","react-tetris","clumsy-bird","tower-game","spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
 
   ["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web"].forEach(id => copyTile(id, document.getElementById("multiplayer-shelf")));
+
+  ["paper-minecraft","paper-mc-updated","netcraft","smb-remastered","smb-2d","smb3-remake","gd-scratch","fnaf-scratch","pacman-tribute","pacman-harto","ms-pacman","andromeda","react-tetris","clumsy-bird","tower-game","cuphead-fan","cuphead-wally","bendy-fan","hello-neighbor-fan","fnaf1","fnaf2","fnaf3","fnaf4","floppy-bird","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web"].forEach(id => copyTile(id, document.getElementById("fan-shelf")));
 
   document.querySelectorAll("[data-filter]").forEach(b => {
     b.onclick = () => {
@@ -510,6 +542,7 @@
       : "This game may need a keyboard or mouse. Try landscape and full screen. Touch controls depend on the game.";
     frame.title = g.title + " game player";
     frame.src = g.src;
+    document.getElementById("open-external").href = g.src;
     window.scrollTo(0, 0);
     if (isMobilePlayer()) enterGameFullscreen();
   }
@@ -524,6 +557,7 @@
   }
 
   document.getElementById("back-home").onclick = home;
+  document.getElementById("surprise-me").onclick = () => openGame(games[Math.floor(Math.random() * games.length)]);
   document.getElementById("nav-home").onclick = () => {
     if (!gameView.hidden) home();
     category = "All";
