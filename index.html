@@ -346,6 +346,7 @@
     {"id":"pikachu-volleyball","title":"Pikachu Volleyball (Web Remake)","genre":"Sports · Two player","src":"https://gorisanson.github.io/pikachu-volleyball/en/","credit":"Kyutae Lee / gorisanson — unofficial JavaScript remake","cover":"https://raw.githubusercontent.com/gorisanson/pikachu-volleyball/main/src/resources/assets/images/IDI_PIKAICON-1_gap_filled_192.png","note":"Two players on the same keyboard. The original creator's site may show a dismissible embed notice."},
     {"id":"slime-volleyball","title":"Slime Volleyball (Remake)","genre":"Sports · Two player","src":"https://patwey.github.io/slime-volleyball/","credit":"Patrick Wey / patwey","cover":"https://g.recordit.co/lNaoN5RmN8.gif","note":"Local two-player remake of the classic browser game; keyboard required."},
     {"id":"multihero-web","title":"MultiHero (Web Port)","genre":"Arcade · Multiplayer · Two player","src":"https://richardyusan.github.io/multihero-web/","credit":"mhman / richardyusan web port","cover":"https://raw.githubusercontent.com/richardyusan/multihero-web/main/docs/screenshots/gameplay.png","note":"Online multiplayer for up to four players. Use private rooms with friends. Keyboard, controller or touch; external game server required."},
+    {"id":"spiky-life","title":"Spiky Life","genre":"Simulation · Mobile · Original","src":"spiky-life.html","credit":"SpikyGame original","note":"Make choices, explore careers, and follow your life story. Progress resets if you reload the game.","cover":"data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22%2327332b%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22220%22%20font-size%3D%22120%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%82%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22350%22%20font-size%3D%2274%22%20fill%3D%22%23f2f1e8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ESpiky%20Life%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22405%22%20font-size%3D%2226%22%20fill%3D%22%23f4a261%22%20font-family%3D%22sans-serif%22%20text-anchor%3D%22middle%22%3ESPIKYGAME%20ORIGINAL%3C%2Ftext%3E%3C%2Fsvg%3E"},
   ];
 
   const grid = document.getElementById("grid");
@@ -357,7 +358,7 @@
   const noteEl = document.getElementById("game-note");
   let activeGame = null;
   let category = "All";
-  const touchFirst = new Set(["drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes","multihero-web"]);
+  const touchFirst = new Set(["spiky-life","drive","roper","oddbot","monster-tracks","dino-bros","snek-left","flatland","roller","floppy-bird","2048","this-side-up","red-shadow","cookie-blast","orb-match","pool","hyper-car","pushbox","cube-quest","minecade","longcat","rally-legend","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes","multihero-web"]);
   let catalogScroll = 0;
 
 
@@ -421,7 +422,7 @@
   }
 
   const cats = document.getElementById("categories");
-  const categoryNames = ["All", "New", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer"];
+  const categoryNames = ["All", "New", "Mobile", "Spooky", "Rhythm", "3D", "Two player", "Racing", "Adventure", "Puzzle", "Platformer", "Simulation"];
   categoryNames.forEach(name => {
     const b = document.createElement("button");
     b.textContent = name;
@@ -435,7 +436,7 @@
     cats.appendChild(b);
   });
 
-  const recentlyAdded = new Set(["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
+  const recentlyAdded = new Set(["spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"]);
   function matchesCategory(g) {
     if (category === "New") return recentlyAdded.has(g.id);
     if (category === "All") return true;
@@ -478,9 +479,9 @@
   ["fnf"].forEach(id => copyTile(id, document.getElementById("rhythm-shelf")));
   ["drive","hello-neighbor-fan","dr1v3n-wild","pmndrs-racing","monster-tracks","hexgl","roller","wall-of-doom","drive-classic","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc"].forEach(id => copyTile(id, document.getElementById("three-shelf")));
 
-  ["floppy-bird","2048","gobble","stacktris","wall-of-doom","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("mobile-classics")));
+  ["spiky-life","floppy-bird","2048","gobble","stacktris","wall-of-doom","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("mobile-classics")));
 
-  ["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
+  ["spiky-life","bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web","gobble","stacktris","wall-of-doom","drive-classic","odd-drive","faraway","tiny-tracks","drive-mad-winter","wheally-rc","frc","mage","blob","run","fixel","ditto","duo-cubes"].forEach(id => copyTile(id, document.getElementById("new-shelf")));
 
   ["bombermaaan","pikachu-volleyball","slime-volleyball","multihero-web"].forEach(id => copyTile(id, document.getElementById("multiplayer-shelf")));
 
